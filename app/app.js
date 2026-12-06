@@ -285,9 +285,9 @@ const COPY = {
   },
   cv: {
     heroPill: "Formaçon prátiku • Site, Loja, IA & n8n • Online i Prizencial",
-    heroTitle: "N'krê prende faze site, sistema i automason — ôu poi teknologia ta djuda bu negócio kria.",
+    heroTitle: "Aprende faze site, sistema i automason — ôu poi teknologia ta djuda bu negócio kria.",
     heroLead: "Pa ken ki krê faze extra dinhero ôu ganha sabedoria pa trabadja pa kliente, pa donu di loja ki krê organiza, i pa ken ki krê manda faze prontu.",
-    heroNote: "Valor ta konxedu dipôs di konbersa ô sesson (ka ten tabela fixu na página). Foku na sabedoria prátiku — sen promete ganho fácil ôu trabadju garantidu.",
+    heroNote: "Valor ta konxedu dipôs di konbersa ôu sesson (ka ten tabela fixu na página). Foku na sabedoria prátiku — sem promete ganho fácil ôu trabadju garantidu.",
     ctaEnroll: "Inskreve / Pedi Info",
     ctaSession: "Marka Sesson",
     ctaWhatsapp: "WhatsApp: 0033751370352",
@@ -296,27 +296,27 @@ const COPY = {
     quickCardList: [
       "4 língua: Kriolu Kabuverdianu, Português, Francês i Inglês",
       "Aula online i prizencial na vários hora di dia",
-      "Mprende pa ganha extra dinhero/kliente ôu pa bu própi loja",
+      "Aprende pa ganha extra dinhero/kliente ôu pa bu própi loja",
       "Kontaktu dirétu na WhatsApp i marka sesson fácil"
     ],
     quickCardFooter: "Ten dúvida? Fala dirétu na WhatsApp 0033751370352 ôu marka sesson.",
     tracksTitle: "Três kaminhu klaru na mésmu página",
     tracksSub: "Skodje kel ki ta sirbi bu objetivu goci.",
     tracks: [
-      { title: "Partikular i Extra Dinhero", text: "N'krê prende faze site, struturas di loja i fluxu prátiku pa faze extra dinhero ôu fortalece bu perfil." },
-      { title: "Donu di Loja i Negósio", text: "N'krê prende faze site, atendimentu i organizaçon ta trabadja pa bu loja ku akompanhamentu." },
+      { title: "Partikular i Extra Dinhero", text: "Aprende faze site, struturas di loja i fluxu prátiku pa faze extra dinhero ôu fortalece bu perfil." },
+      { title: "Donu di Loja i Negósio", text: "Aprende faze site, atendimentu i organizaçon ta trabadja pa bu loja ku akompanhamentu." },
       { title: "N Krê Pa Nhos Faze", text: "Si bu preferi manda faze site, sistema ô automason prontu, marka sesson i pedi orçaméntu." }
     ],
     formatsTitle: "Formatu i hora ki ta encaxa ku bu rotina",
     formatsSub: "Jeitu fácil pa ken ki ta trabadja, studa ôu toma kónta di loja.",
     formats: [
       { title: "Online + Prizencial", text: "Participa online di kalker lugar ôu marka sesson prizençial hora ki da." },
-      { title: "Tudu óra di dia", text: "Cidadi/manhã, tardi, noti dipôs di trabadju i fin-di-simana." }
+      { title: "Tudu hora di dia", text: "Cidadi/manhã, tardi, noti dipôs di trabadju i fin-di-simana." }
     ],
-    formTitle: "Inskrison, Sesson ô Orçaméntu",
+    formTitle: "Inskrison, Sesson ôu Orçaméntu",
     formSub: "Poi kes dadu principal. Bu pididu ta entra pa akompanhamentu ku revizon humanu.",
     rgpdTitle: "Política di Dadu & RGPD",
-    rgpdText: "Nu ta pega sô dadu ki meste pa respóndi bu pididu (nómi, kontaktu, língua, perfil, formatu, óra i objetivu). Ka bu manda sénha, PIN ôu dadu di banku.",
+    rgpdText: "Nu ta pega sô dadu ki meste pa respóndi bu pididu (nómi, kontaktu, língua, perfil, formatu, hora i objetivu). Ka bu manda sénha, PIN ôu dadu di banku.",
     lblNome: "Nómi kompletu *",
     lblWhatsapp: "WhatsApp / Telefoni",
     lblEmail: "E-mail (Gmail, Outlook, Hotmail ôu di trabadju)",
@@ -334,21 +334,21 @@ const COPY = {
     modalities: [
       { value: "online", label: "Online" },
       { value: "presencial", label: "Prizensial" },
-      { value: "ambos", label: "Online ô Prizencial (fléksivel)" }
+      { value: "ambos", label: "Online ôu Prizencial (fléksivel)" }
     ],
     schedules: [
-      { value: "manha", label: "Sidadi / Manhã" },
+      { value: "manha", label: "Cidadi / Manhã" },
       { value: "tarde", label: "Tardi" },
       { value: "noite_pos_laboral", label: "Noti / Dipôs di trabadju" },
       { value: "fim_de_semana", label: "Fin-di-simana" },
-      { value: "flexivel", label: "Kalker óra" }
+      { value: "flexivel", label: "Kalker hora" }
     ],
     reviewsTitle: "Avaliaçon di Alunus (Strélas)",
     reviewsSub: "Sô avaliason real ku revizon humanu antis di parce, pa ten konfiança verdadi.",
     reviewsEmptyNote: "Kes primeru avaliaçon revistu ta parse li dipôs di revizon humanu.",
     reviewFormTitle: "Dexa avaliaçon ku strélas",
     lblStars: "Bu avaliason (1 té 5 stréla) *",
-    lblRevNome: "Nómi ô inicial (ex.: Antonio S. / M.T.) *",
+    lblRevNome: "Nómi ôu inicial (ex.: Antonio S. / M.T.) *",
     lblRevPerfil: "Perfil",
     lblRevModalidade: "Formatu",
     lblRevComentario: "Kuméntariu kurto sobri bu speriéncia *",
@@ -359,8 +359,8 @@ const COPY = {
     revFail: "Ka da pa manda avaliason goci. Torna tenta dipôs.",
     faqTitle: "Perguntas Freqüente (FAQ)",
     faqs: [
-      { q: "Preksu ta parse na pájina?", a: "Nau. Valor ta konchedu dipôs di konbersa ô sesson, sima formatu (online ô prizencial), akompanhamentu i objetivu." },
-      { q: "N meste ten negósio dja pa n inskreve?", a: "Nau. Bu pode inskreve pa mprende faze sait i sistema pa extra dinhero/kliente ô pa bu própi loja." },
+      { q: "Preçu ta parce na página?", a: "Nau. Valor ta konchedu dipôs di konbersa ôu sesson, sima formatu (online ô prizencial), akompanhamentu i objetivu." },
+      { q: "N meste ten negócio dja pa n inskreve?", a: "Nau. Bu pode inskreve pa prende faze site i sistema pa extra dinhero/kliente ôu pa bu própi loja." },
       { q: "Ta garanti trabadju ô lukru automátiku?", a: "Nau. Foku é sabedoria prátiku i organizason; rezultadu ta depende di prátika di kada alunu." },
       { q: "Na ki língua n pode akompanha?", a: "Página ten Kriolu Kabuverdianu, Português, Francês i Inglês." }
     ],
@@ -371,7 +371,7 @@ const COPY = {
     footerReviewsLink: "Avaliaçon",
     errRequired: "Prenchi nómi, objectivu i aceta política RGPD.",
     errContact: "Poi pelumenus un WhatsApp/telefoni ôu un e-mail válidu pa nu pode respóndi.",
-    okSent: "Pididu gravadu ku suséssu! Odja bu kontaktu i marka seson na https://digitalizagencia.cvboyrecords.com/.",
+    okSent: "Pididu gravadu ku suséssu! Odja bu kontaktu i marka sesson na https://digitalizagencia.cvboyrecords.com/.",
     errSend: "Ka da pa manda goci. Fala na WhatsApp 0033751370352 ô marka na https://digitalizagencia.cvboyrecords.com/."
   }
 };
