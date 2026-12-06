@@ -11,33 +11,33 @@ const APPROVED_REVIEWS = [];
 
 const COPY = {
   pt: {
-    heroPill: "Formação prática • Sites, Lojas, IA & n8n • Online e Presencial",
-    heroTitle: "Aprende a criar sites, sistemas e automações — ou usa a tecnologia para fazer crescer o teu negócio.",
-    heroLead: "Para quem quer renda extra ou novas competências a fazer para clientes, para donos de loja que querem organizar a operação e para quem prefere encomendar pronto.",
-    heroNote: "Investimento alinhado após conversa ou sessão (sem tabela fixa na página). Foco em competências práticas e produtividade — sem promessa de lucro automático ou emprego garantido.",
+    heroPill: "Formação prática • Todos os setores • Sites, Sistemas, IA & n8n • Online e Presencial",
+    heroTitle: "Aprende a criar sites, sistemas e automações — ou usa a tecnologia para organizar e escalar qualquer negócio.",
+    heroLead: "Para quem quer renda extra ou novas competências para clientes, para escritórios, lojas e negócios de qualquer setor (advogados, contabilistas, clínicas, serviços, comércio) e para quem prefere encomendar pronto.",
+    heroNote: "Primeiro alinhamos o teu objetivo numa conversa ou sessão (sem tabela fixa na página). Começa pelo simples na prática — sem promessa de lucro automático ou emprego garantido.",
     ctaEnroll: "Inscrever / Pedir Info",
     ctaSession: "Marcar Sessão",
     ctaWhatsapp: "WhatsApp: 0033751370352",
-    waMessage: "Olá! Vim da CVBoy Academy e gostaria de falar sobre formação, sessão ou projeto.",
+    waMessage: "Olá! Vim da CVBoy Academy e gostaria de falar sobre formação, sessão ou projeto para o meu perfil/setor.",
     quickCardTitle: "Por que começar agora?",
     quickCardList: [
       "4 idiomas: Português, Francês, Inglês e Crioulo Cabo-Verdiano",
-      "Aulas online e presenciais com várias faixas horárias",
-      "Aprender a fazer para vender/renda extra ou aplicar na própria loja",
-      "Atendimento direto no WhatsApp e agendamento simples"
+      "Serve para qualquer setor: escritórios, advogados, contabilistas, lojas, serviços e renda extra",
+      "Aulas online e presenciais em várias faixas horárias, começando pelo simples",
+      "Sem decisão no escuro: alinhas o formato em conversa/sessão ou WhatsApp"
     ],
     quickCardFooter: "Dúvidas rápidas? Fala direto no WhatsApp 0033751370352 ou marca sessão.",
-    tracksTitle: "Três caminhos claros no mesmo sistema",
-    tracksSub: "Escolhe o objetivo que faz sentido para ti hoje.",
+    tracksTitle: "Três caminhos claros para qualquer setor",
+    tracksSub: "Escolhe o caminho que faz sentido para ti hoje — do primeiro passo prático à delegação.",
     tracks: [
-      { title: "Particulares & Renda Extra", text: "Aprende a criar sites, estruturas de loja e fluxos práticos para ganhar renda extra ou reforçar o teu perfil." },
-      { title: "Donos de Loja & Negócios", text: "Aprende a pôr site, atendimento e organização a trabalhar pela tua loja com acompanhamento claro." },
-      { title: "Quero Que Façam Por Mim", text: "Se preferes delegar a criação do site, sistema ou automação, marca sessão e pede orçamento direto." }
+      { title: "Particulares & Renda Extra", text: "Aprende a criar sites, páginas de captura e fluxos práticos passo a passo para gerar renda extra ou prestar serviços a clientes de vários setores." },
+      { title: "Empresas, Escritórios & Todos os Setores", text: "Aplica sites, triagem de pedidos, marcações e organização operacional em escritórios (advogados, contabilistas), lojas, clínicas ou serviços com revisão humana." },
+      { title: "Quero Que Façam Por Mim", text: "Se preferes delegar um site, sistema ou automação para o teu negócio ou escritório, marca sessão e pede orçamento direto." }
     ],
-    formatsTitle: "Formatos e horários feitos para a tua rotina",
-    formatsSub: "Flexibilidade para quem trabalha, estuda ou gere negócio.",
+    formatsTitle: "Formatos, etapas e horários feitos para a tua rotina",
+    formatsSub: "Avança por etapas práticas — entender a base, montar algo útil e ajustar com acompanhamento.",
     formats: [
-      { title: "Online + Presencial", text: "Participa online de qualquer lugar ou combina sessão presencial quando aplicável." },
+      { title: "Online + Presencial por Etapas", text: "Começa pelo simples online ou em sessão presencial, com foco em aplicação real e revisão humana." },
       { title: "Todas as faixas horárias", text: "Opções de manhã, tarde, noite / pós-laboral e fim de semana conforme disponibilidade." }
     ],
     formTitle: "Inscrição, Sessão ou Orçamento",
@@ -50,13 +50,14 @@ const COPY = {
     lblPerfil: "Objetivo / Perfil",
     lblModalidade: "Modalidade",
     lblHorario: "Faixa horária preferida",
-    lblObjetivo: "O que queres aprender ou resolver? *",
+    lblObjetivo: "Qual é o teu setor e o que queres aprender, organizar ou resolver? *",
     lblRgpdCheck: "Aceito a política de dados (RGPD) e o tratamento deste contacto para resposta sobre formação, sessão ou orçamento. *",
     btnSubmit: "Enviar pedido",
+    btnSending: "A enviar...",
     profiles: [
-      { value: "particular_renda_extra", label: "Particular — aprender a fazer sites/sistemas para vender ou renda extra" },
-      { value: "dono_loja_negocio", label: "Dono de loja / negócio — aplicar ao meu negócio" },
-      { value: "encomenda_direta", label: "Quero contratar o serviço pronto (site / loja / automação)" }
+      { value: "particular_renda_extra", label: "Particular — aprender a criar sites/sistemas para clientes ou renda extra" },
+      { value: "negocio_escritorio_setor", label: "Negócio / Escritório / Setor — aplicar (advocacia, contabilidade, loja, serviços)" },
+      { value: "encomenda_direta", label: "Quero contratar o serviço pronto (site / sistema / automação)" }
     ],
     modalities: [
       { value: "online", label: "Online" },
@@ -86,13 +87,13 @@ const COPY = {
     revFail: "Não foi possível enviar a avaliação agora. Tenta novamente em instantes.",
     faqTitle: "Perguntas Frequentes (FAQ)",
     faqs: [
-      { q: "Os preços aparecem na página?", a: "Não. O investimento é alinhado após conversa ou sessão, conforme o formato (online ou presencial), nível de acompanhamento e objetivo." },
-      { q: "Preciso já ter negócio para me inscrever?", a: "Não. Podes inscrever-te para aprender a fazer sites e sistemas para renda extra/clientes, ou para aplicar na tua loja/negócio." },
-      { q: "Garante emprego ou lucro automático?", a: "Não. O foco é ensinar competências práticas e organização; os resultados dependem da prática e execução de cada pessoa." },
+      { q: "Os preços aparecem na página?", a: "Não. Primeiro alinhamos o teu objetivo numa conversa ou sessão; o investimento é definido conforme o formato (online ou presencial), acompanhamento ou escopo do projeto." },
+      { q: "Serve apenas para lojas ou também para outros setores?", a: "Serve para qualquer setor de atividade — escritórios de advocacia, contabilidade, clínicas, imobiliário, restauração, construção, comércio ou serviços — bem como para quem quer aprender para renda extra." },
+      { q: "Garante emprego ou lucro automático?", a: "Não. O foco é ensinar competências práticas, triagem e organização com revisão humana; os resultados dependem da prática e execução de cada pessoa." },
       { q: "Em que idiomas posso acompanhar?", a: "A interface está em Português, Francês, Inglês e Crioulo Cabo-Verdiano, com acompanhamento adaptado ao teu idioma." }
     ],
     footerBrand: "CVBoy Academy • RGPD & Transparência",
-    footerDisclaimer: "Formação e apoio em tecnologia, sites e automação com revisão humana. Sem recolha de dados sensíveis nem promessas de ganhos garantidos.",
+    footerDisclaimer: "Formação e apoio em tecnologia, sites e automação para vários setores com revisão humana. Sem recolha de dados sensíveis nem promessas de ganhos garantidos.",
     footerBookingLink: "Agendar sessão",
     footerFormLink: "Ir para inscrição",
     footerReviewsLink: "Avaliações",
@@ -102,33 +103,33 @@ const COPY = {
     errSend: "Não foi possível enviar agora. Fala direto pelo WhatsApp 0033751370352 ou marca em https://digitalizagencia.cvboyrecords.com/."
   },
   fr: {
-    heroPill: "Formation pratique • Sites, Boutiques, IA & n8n • En ligne et Présentiel",
-    heroTitle: "Apprenez à créer des sites, systèmes et automatisations — ou utilisez la tech pour développer votre activité.",
-    heroLead: "Pour celles et ceux qui visent un complément de revenu ou de nouvelles compétences pour des clients, pour les commerçants/PME et pour ceux qui souhaitent déléguer.",
-    heroNote: "Tarif défini après échange ou session (aucun tarif fixe affiché). Accent sur les compétences pratiques et la productivité — sans promesse de gain automatique ni d'emploi garanti.",
+    heroPill: "Formation pratique • Tous secteurs • Sites, Systèmes, IA & n8n • En ligne et Présentiel",
+    heroTitle: "Apprenez à créer des sites, systèmes et automatisations — ou utilisez la tech pour organiser et développer n'importe quelle activité.",
+    heroLead: "Pour celles et ceux qui visent un complément de revenu ou des compétences clients, pour les cabinets, boutiques et entreprises de tous secteurs (avocats, comptables, services, commerce) et pour ceux qui souhaitent déléguer.",
+    heroNote: "Échange ou session d'alignement avant toute décision (aucun tarif fixe affiché). Avancez étape par étape — sans promesse de gain automatique ni d'emploi garanti.",
     ctaEnroll: "S'inscrire / Demander des infos",
     ctaSession: "Réserver une session",
     ctaWhatsapp: "WhatsApp : 0033751370352",
-    waMessage: "Bonjour ! Je viens de CVBoy Academy et j'aimerais échanger sur une formation, une session ou un projet.",
+    waMessage: "Bonjour ! Je viens de CVBoy Academy et j'aimerais échanger sur une formation, une session ou un projet pour mon secteur.",
     quickCardTitle: "Pourquoi commencer maintenant ?",
     quickCardList: [
       "4 langues : Français, Portugais, Anglais et Créole cap-verdien",
-      "Cours en ligne et en présentiel sur plusieurs créneaux horaires",
-      "Apprendre pour proposer aux clients ou organiser sa propre boutique",
-      "Contact direct WhatsApp et prise de session simple"
+      "Adapté à tous secteurs : cabinets, avocats, comptables, boutiques, services et revenu complémentaire",
+      "Cours en ligne et en présentiel sur plusieurs créneaux, en commençant simplement",
+      "Décision éclairée après échange/session ou contact direct WhatsApp"
     ],
     quickCardFooter: "Une question rapide ? Écrivez directement sur WhatsApp 0033751370352 ou réservez une session.",
-    tracksTitle: "Trois parcours clairs au même endroit",
-    tracksSub: "Choisissez l'objectif qui correspond à votre situation.",
+    tracksTitle: "Trois parcours clairs pour tous les secteurs",
+    tracksSub: "Choisissez le parcours adapté à votre situation aujourd'hui.",
     tracks: [
-      { title: "Particuliers & Revenu complémentaire", text: "Apprenez à créer des sites, structures de boutique et flux utiles pour un complément de revenu ou votre profil." },
-      { title: "Boutiques & Entreprises", text: "Apprenez à mettre site, relation client et organisation au service de votre commerce avec accompagnement." },
+      { title: "Particuliers & Revenu complémentaire", text: "Apprenez à créer des sites, pages de capture et flux pratiques étape par étape pour un complément de revenu ou des missions clients." },
+      { title: "Entreprises, Cabinets & Tous Secteurs", text: "Appliquez sites, tri des demandes, prise de rendez-vous et organisation dans un cabinet (avocats, comptables), boutique ou service avec revue humaine." },
       { title: "Je préfère déléguer", text: "Si vous souhaitez faire réaliser votre site, système ou automatisation, réservez une session et demandez un devis." }
     ],
-    formatsTitle: "Formats et créneaux adaptés à votre rythme",
-    formatsSub: "Souplesse pour les actifs, étudiants et gérants.",
+    formatsTitle: "Formats, étapes et créneaux adaptés à votre rythme",
+    formatsSub: "Une progression concrète : comprendre la base, monter un outil utile et ajuster.",
     formats: [
-      { title: "En ligne + Présentiel", text: "Suivez en ligne ou planifiez une session en présentiel selon disponibilité." },
+      { title: "En ligne + Présentiel par étapes", text: "Démarrez simplement en ligne ou en présentiel selon disponibilité, avec revue humaine." },
       { title: "Tous créneaux horaires", text: "Matin, après-midi, soir / après le travail et week-end." }
     ],
     formTitle: "Inscription, Session ou Devis",
@@ -141,13 +142,14 @@ const COPY = {
     lblPerfil: "Objectif / Profil",
     lblModalidade: "Format",
     lblHorario: "Créneau horaire souhaité",
-    lblObjetivo: "Ce que vous souhaitez apprendre ou résoudre ? *",
+    lblObjetivo: "Quel est votre secteur et ce que vous souhaitez apprendre, structurer ou résoudre ? *",
     lblRgpdCheck: "J'accepte la politique de données (RGPD) pour le traitement de cette demande de formation, session ou devis. *",
     btnSubmit: "Envoyer la demande",
+    btnSending: "Envoi en cours...",
     profiles: [
-      { value: "particular_renda_extra", label: "Particulier — apprendre à créer sites/systèmes pour vendre ou complément de revenu" },
-      { value: "dono_loja_negocio", label: "Boutique / Entreprise — appliquer à mon activité" },
-      { value: "encomenda_direta", label: "Je souhaite faire réaliser le projet (site / boutique / automatisation)" }
+      { value: "particular_renda_extra", label: "Particulier — apprendre à créer sites/systèmes pour clients ou complément de revenu" },
+      { value: "negocio_escritorio_setor", label: "Entreprise / Cabinet / Secteur — appliquer (juridique, compta, commerce, services)" },
+      { value: "encomenda_direta", label: "Je souhaite faire réaliser le projet (site / système / automatisation)" }
     ],
     modalities: [
       { value: "online", label: "En ligne" },
@@ -177,13 +179,13 @@ const COPY = {
     revFail: "Envoi de l'avis impossible pour le moment. Réessayez dans un instant.",
     faqTitle: "Questions Fréquentes (FAQ)",
     faqs: [
-      { q: "Les tarifs sont-ils affichés sur la page ?", a: "Non. Le budget est discuté après échange ou session selon le format (en ligne ou présentiel), l'accompagnement et l'objectif." },
-      { q: "Faut-il déjà avoir une entreprise pour s'inscrire ?", a: "Non. Vous pouvez vous inscrire pour apprendre à créer des sites et systèmes pour un revenu complémentaire ou pour votre propre boutique." },
-      { q: "Y a-t-il une garantie d'emploi ou de gain automatique ?", a: "Non. L'objectif est l'acquisition de compétences pratiques et d'organisation ; les résultats dépendent de la pratique de chacun." },
+      { q: "Les tarifs sont-ils affichés sur la page ?", a: "Non. Nous commençons par cadrer votre besoin lors d'un échange ou d'une session ; le budget est ensuite défini selon le format, l'accompagnement ou le périmètre." },
+      { q: "Est-ce uniquement pour les boutiques ou pour tous les secteurs ?", a: "Cela s'adresse à tous les secteurs d'activité — cabinets d'avocats, comptables, santé, immobilier, restauration, bâtiment, commerce ou services — ainsi qu'aux personnes visant un complément de revenu." },
+      { q: "Y a-t-il une garantie d'emploi ou de gain automatique ?", a: "Non. L'objectif est l'acquisition de compétences pratiques, de tri et d'organisation avec revue humaine ; les résultats dépendent de la pratique de chacun." },
       { q: "Dans quelles langues puis-je être accompagné ?", a: "L'interface est disponible en Français, Portugais, Anglais et Créole cap-verdien." }
     ],
     footerBrand: "CVBoy Academy • RGPD & Transparence",
-    footerDisclaimer: "Formation et accompagnement web, systèmes et automatisation avec revue humaine. Pas de collecte de données sensibles ni de promesse de gain garanti.",
+    footerDisclaimer: "Formation et accompagnement web, systèmes et automatisation tous secteurs avec revue humaine. Pas de collecte de données sensibles ni de promesse de gain garanti.",
     footerBookingLink: "Réserver une session",
     footerFormLink: "Aller à l'inscription",
     footerReviewsLink: "Avis",
@@ -193,33 +195,33 @@ const COPY = {
     errSend: "Envoi impossible pour le moment. Écrivez sur WhatsApp 0033751370352 ou réservez sur https://digitalizagencia.cvboyrecords.com/."
   },
   en: {
-    heroPill: "Hands-on training • Websites, Stores, AI & n8n • Online & In-Person",
-    heroTitle: "Learn to build websites, systems, and automations — or use tech to grow your business.",
-    heroLead: "Built for people seeking extra income or client skills, store owners organizing daily operations, and clients who prefer done-for-you solutions.",
-    heroNote: "Pricing discussed after a quick call or session (no fixed public price table). Focused on practical skills and productivity — no guaranteed job or automatic profit.",
+    heroPill: "Hands-on training • All industries • Websites, Systems, AI & n8n • Online & In-Person",
+    heroTitle: "Learn to build websites, systems, and automations — or use tech to organize and grow any business.",
+    heroLead: "Built for people seeking extra income or client skills, offices, shops, and businesses across industries (lawyers, accountants, clinics, services, retail), and clients who prefer done-for-you builds.",
+    heroNote: "Align your goal on a quick call or session first (no fixed public price table). Start simple in practice — no guaranteed job or automatic profit.",
     ctaEnroll: "Enroll / Request Info",
     ctaSession: "Book a Session",
     ctaWhatsapp: "WhatsApp: 0033751370352",
-    waMessage: "Hello! I came from CVBoy Academy and would like to discuss training, a session, or a project.",
+    waMessage: "Hello! I came from CVBoy Academy and would like to discuss training, a session, or a project for my industry.",
     quickCardTitle: "Why get started now?",
     quickCardList: [
       "4 languages: Portuguese, French, English, and Cabo Verdean Creole",
-      "Online and in-person options across flexible time slots",
-      "Learn to build for extra income/clients or run your own store",
-      "Direct WhatsApp line and straightforward session booking"
+      "Fits any industry: law, accounting, clinics, shops, services, and extra income",
+      "Online and in-person options across flexible time slots, starting simple",
+      "Low-friction start via call/session or direct WhatsApp"
     ],
     quickCardFooter: "Quick question? Message WhatsApp 0033751370352 directly or book a session.",
-    tracksTitle: "Three clear paths in one place",
-    tracksSub: "Pick the track that matches your current goal.",
+    tracksTitle: "Three clear paths across industries",
+    tracksSub: "Choose the path that fits your goal today — from first steps to full delegation.",
     tracks: [
-      { title: "Individuals & Extra Income", text: "Learn to build websites, store setups, and practical workflows for extra income or career growth." },
-      { title: "Store Owners & Businesses", text: "Learn to put a site, customer flow, and daily organization to work for your business." },
-      { title: "Done-For-You Requests", text: "Prefer us to build the site, store system, or automation? Book a session and request a quote." }
+      { title: "Individuals & Extra Income", text: "Learn to build websites, capture flows, and practical automations step by step for extra income or client work across sectors." },
+      { title: "Businesses, Offices & All Sectors", text: "Apply websites, inquiry triage, scheduling, and workflow structure in law or accounting firms, shops, clinics, or service businesses with human review." },
+      { title: "Done-For-You Requests", text: "Prefer us to build the site, system, or automation for your business or office? Book a session and request a quote." }
     ],
-    formatsTitle: "Formats and schedules built around real life",
-    formatsSub: "Flexible options for working professionals, students, and business owners.",
+    formatsTitle: "Formats, steps and schedules built around real life",
+    formatsSub: "Practical progression: grasp the basics, build a useful setup, and refine.",
     formats: [
-      { title: "Online + In-Person", text: "Join online or book an in-person session when available." },
+      { title: "Online + In-Person by Steps", text: "Start small online or in person when available, backed by human review." },
       { title: "All time windows", text: "Morning, afternoon, evening / after-work, and weekend options." }
     ],
     formTitle: "Enrollment, Session or Quote Request",
@@ -232,13 +234,14 @@ const COPY = {
     lblPerfil: "Goal / Track",
     lblModalidade: "Format",
     lblHorario: "Preferred time slot",
-    lblObjetivo: "What do you want to learn or solve? *",
+    lblObjetivo: "What is your industry and what do you want to learn, organize, or solve? *",
     lblRgpdCheck: "I accept the data policy (GDPR) to process this request regarding training, a session, or a quote. *",
     btnSubmit: "Submit request",
+    btnSending: "Sending...",
     profiles: [
       { value: "particular_renda_extra", label: "Individual — learn to build sites/systems for extra income or clients" },
-      { value: "dono_loja_negocio", label: "Store / Business owner — apply to my business" },
-      { value: "encomenda_direta", label: "I want a done-for-you build (website / store / automation)" }
+      { value: "negocio_escritorio_setor", label: "Business / Office / Sector — apply (legal, accounting, retail, services)" },
+      { value: "encomenda_direta", label: "I want a done-for-you build (website / system / automation)" }
     ],
     modalities: [
       { value: "online", label: "Online" },
@@ -268,13 +271,13 @@ const COPY = {
     revFail: "Could not submit your rating right now. Please try again shortly.",
     faqTitle: "Frequently Asked Questions (FAQ)",
     faqs: [
-      { q: "Are prices shown on the page?", a: "No. Investment is tailored after a brief conversation or session based on format (online or in-person), support level, and scope." },
-      { q: "Do I need an existing business to join?", a: "No. You can join to build practical skills for extra income/clients or to organize your own shop." },
-      { q: "Is employment or profit guaranteed?", a: "No. Training focuses on practical skills and workflow organization; outcomes depend on individual practice and execution." },
+      { q: "Are prices shown on the page?", a: "No. We align on your goals in a brief conversation or session first; investment depends on format, support level, or project scope." },
+      { q: "Is this only for shops or also for other industries?", a: "It works across industries — legal, accounting, clinics, real estate, hospitality, construction, retail, and services — as well as for people building extra-income skills." },
+      { q: "Is employment or profit guaranteed?", a: "No. Training focuses on practical skills, triage, and workflow organization with human review; outcomes depend on individual practice and execution." },
       { q: "Which languages are supported?", a: "The site supports Portuguese, French, English, and Cabo Verdean Creole." }
     ],
     footerBrand: "CVBoy Academy • GDPR & Transparency",
-    footerDisclaimer: "Practical training and build support with human review. No sensitive data collection or guaranteed income claims.",
+    footerDisclaimer: "Practical training and build support across industries with human review. No sensitive data collection or guaranteed income claims.",
     footerBookingLink: "Book a session",
     footerFormLink: "Go to form",
     footerReviewsLink: "Reviews",
@@ -326,6 +329,7 @@ const COPY = {
     lblObjetivo: "Kuzê ki bu krê aprende ôu rezolve? *",
     lblRgpdCheck: "N ta aceta política di dadu (RGPD) pa uza es kontaktu pa respóndi sobri formaçon, sesson ôu orçaméntu. *",
     btnSubmit: "Manda pididu",
+    btnSending: "Ta manda...",
     profiles: [
       { value: "particular_renda_extra", label: "Partikular — n'krê prende faze site/sistema pa bendi ôu extra dinhero" },
       { value: "dono_loja_negocio", label: "Donu di loja / negóçio — uza na nha negóçio" },
@@ -347,7 +351,7 @@ const COPY = {
     reviewsSub: "Sô avaliason real ku revizon humanu antis di parce, pa ten konfiança verdadi.",
     reviewsEmptyNote: "Kes primeru avaliaçon revistu ta parse li dipôs di revizon humanu.",
     reviewFormTitle: "Dexa avaliaçon ku strélas",
-    lblStars: "Bu avaliason (1 té 5 stréla) *",
+    lblStars: "Bu avaliaçon (1 té 5 stréla) *",
     lblRevNome: "Nómi ôu inicial (ex.: Antonio S. / M.T.) *",
     lblRevPerfil: "Perfil",
     lblRevModalidade: "Formatu",
@@ -356,7 +360,7 @@ const COPY = {
     btnReviewSubmit: "Manda avaliaçon",
     revErr: "Skodje strélas, poi nómi/inicial, kuméntariu i aceta RGPD.",
     revOk: "Avaliaçon mandadu pa revizon umanu (`pending_human_review`). Obrigadu!",
-    revFail: "Ka da pa manda avaliason goci. Torna tenta dipôs.",
+    revFail: "Ka da pa manda avaliaçon goci. Torna tenta dipôs.",
     faqTitle: "Perguntas Freqüente (FAQ)",
     faqs: [
       { q: "Preçu ta parce na página?", a: "Nau. Valor ta konchedu dipôs di konbersa ôu sesson, sima formatu (online ô prizencial), akompanhamentu i objetivu." },
@@ -378,6 +382,8 @@ const COPY = {
 
 let currentLang = "pt";
 let selectedStars = 5;
+let isSubmittingLead = false;
+let isSubmittingReview = false;
 
 function populateSelect(selectEl, options) {
   const prev = selectEl.value;
@@ -496,7 +502,7 @@ function applyLanguage(lang) {
   document.getElementById("lblHorario").textContent = t.lblHorario;
   document.getElementById("lblObjetivo").textContent = t.lblObjetivo;
   document.getElementById("lblRgpdCheck").textContent = t.lblRgpdCheck;
-  document.getElementById("btnSubmit").textContent = t.btnSubmit;
+  document.getElementById("btnSubmit").textContent = isSubmittingLead ? t.btnSending : t.btnSubmit;
 
   populateSelect(document.getElementById("perfil"), t.profiles);
   populateSelect(document.getElementById("modalidade"), t.modalities);
@@ -511,7 +517,7 @@ function applyLanguage(lang) {
   document.getElementById("lblRevModalidade").textContent = t.lblRevModalidade;
   document.getElementById("lblRevComentario").textContent = t.lblRevComentario;
   document.getElementById("lblRevRgpd").textContent = t.lblRevRgpd;
-  document.getElementById("btnReviewSubmit").textContent = t.btnReviewSubmit;
+  document.getElementById("btnReviewSubmit").textContent = isSubmittingReview ? t.btnSending : t.btnReviewSubmit;
 
   populateSelect(document.getElementById("revPerfil"), t.profiles);
   populateSelect(document.getElementById("revModalidade"), t.modalities);
@@ -548,6 +554,7 @@ document.querySelectorAll(".star-btn").forEach((btn) => {
 
 const form = document.getElementById("academyForm");
 const feedback = document.getElementById("formFeedback");
+const btnSubmit = document.getElementById("btnSubmit");
 
 function showFeedback(el, type, msg) {
   el.className = `feedback ${type}`;
@@ -560,8 +567,9 @@ function isValidEmail(val) {
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const t = COPY[currentLang];
+  if (isSubmittingLead) return;
 
+  const t = COPY[currentLang];
   const nome = document.getElementById("nome").value.trim();
   const whatsapp = document.getElementById("whatsapp").value.trim();
   const email = document.getElementById("email").value.trim().toLowerCase();
@@ -583,6 +591,10 @@ form.addEventListener("submit", async (e) => {
     showFeedback(feedback, "err", t.errContact);
     return;
   }
+
+  isSubmittingLead = true;
+  btnSubmit.disabled = true;
+  btnSubmit.textContent = t.btnSending;
 
   const payload = {
     data_hora: new Date().toISOString(),
@@ -612,16 +624,22 @@ form.addEventListener("submit", async (e) => {
     applyLanguage(currentLang);
   } catch (err) {
     showFeedback(feedback, "err", t.errSend);
+  } finally {
+    isSubmittingLead = false;
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = COPY[currentLang].btnSubmit;
   }
 });
 
 const reviewForm = document.getElementById("reviewForm");
 const reviewFeedback = document.getElementById("reviewFeedback");
+const btnReviewSubmit = document.getElementById("btnReviewSubmit");
 
 reviewForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const t = COPY[currentLang];
+  if (isSubmittingReview) return;
 
+  const t = COPY[currentLang];
   const nomeOuInicial = document.getElementById("revNome").value.trim();
   const perfil = document.getElementById("revPerfil").value;
   const modalidade = document.getElementById("revModalidade").value;
@@ -632,6 +650,10 @@ reviewForm.addEventListener("submit", async (e) => {
     showFeedback(reviewFeedback, "err", t.revErr);
     return;
   }
+
+  isSubmittingReview = true;
+  btnReviewSubmit.disabled = true;
+  btnReviewSubmit.textContent = t.btnSending;
 
   const payload = {
     data_hora: new Date().toISOString(),
@@ -660,6 +682,10 @@ reviewForm.addEventListener("submit", async (e) => {
     applyLanguage(currentLang);
   } catch (err) {
     showFeedback(reviewFeedback, "err", t.revFail);
+  } finally {
+    isSubmittingReview = false;
+    btnReviewSubmit.disabled = false;
+    btnReviewSubmit.textContent = COPY[currentLang].btnReviewSubmit;
   }
 });
 
