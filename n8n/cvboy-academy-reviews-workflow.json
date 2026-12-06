@@ -1,0 +1,177 @@
+{
+  "name": "CVBoy Academy - Student Reviews & Human Review (PT/FR/EN/CV)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cvboy-academy-reviews",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "academy-reviews-webhook",
+      "name": "Webhook Academy Reviews",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst body = raw.body && typeof raw.body === 'object' ? raw.body : raw;\n\nconst allowedLangs = ['pt', 'fr', 'en', 'cv'];\nconst lang = allowedLangs.includes(String(body.idioma || '').toLowerCase())\n  ? String(body.idioma).toLowerCase()\n  : 'pt';\n\nconst estrelasNum = Number(body.estrelas);\nconst estrelas = Number.isInteger(estrelasNum) && estrelasNum >= 1 && estrelasNum <= 5 ? estrelasNum : 0;\nconst nomeOuInicial = String(body.nome_ou_inicial || '').trim();\nconst perfil = String(body.perfil || '').trim();\nconst modalidade = String(body.modalidade || '').trim();\nconst comentario = String(body.comentario || '').trim();\nconst rgpdConsentido = body.rgpd_consentido === true;\nconst dataHora = String(body.data_hora || new Date().toISOString()).trim();\n\nconst valid = Boolean(estrelas >= 1 && estrelas <= 5 && nomeOuInicial && comentario && rgpdConsentido);\n\nreturn [\n  {\n    json: {\n      valid,\n      data_hora: dataHora,\n      idioma: lang,\n      estrelas,\n      perfil,\n      modalidade,\n      nome_ou_inicial: nomeOuInicial,\n      comentario,\n      estado_revisao: 'pending_human_review',\n      aprovado_publicar: 'nao',\n      origem_cta: String(body.origem_cta || 'formulario_avaliacao').trim(),\n      notas_internas: 'Aguarda revisao humana antes de publicar'\n    }\n  }\n];"
+      },
+      "id": "validate-review-payload",
+      "name": "Validate Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-valid-review",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-valid-review",
+      "name": "Is Valid Review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Ma7GHvyC-IShc2ZV2-RUhm9sTvIj_sh--3nb2jI-Z6c",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Avaliacoes",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data_hora": "={{ $json.data_hora }}",
+            "idioma": "={{ $json.idioma }}",
+            "estrelas": "={{ $json.estrelas }}",
+            "perfil": "={{ $json.perfil }}",
+            "modalidade": "={{ $json.modalidade }}",
+            "nome_ou_inicial": "={{ $json.nome_ou_inicial }}",
+            "comentario": "={{ $json.comentario }}",
+            "estado_revisao": "={{ $json.estado_revisao }}",
+            "aprovado_publicar": "={{ $json.aprovado_publicar }}",
+            "origem_cta": "={{ $json.origem_cta }}",
+            "notas_internas": "={{ $json.notas_internas }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "sheets-append-review",
+      "name": "Append Review Queue",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [940, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"ok\": true,\n  \"status\": \"pending_human_review\"\n}",
+        "options": {}
+      },
+      "id": "respond-review-ok",
+      "name": "Respond Review OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1180, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseCode": 400,
+        "responseBody": "={\n  \"ok\": false,\n  \"error\": \"invalid_review_payload\"\n}",
+        "options": {}
+      },
+      "id": "respond-review-invalid",
+      "name": "Respond Invalid Review",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [940, 420]
+    }
+  ],
+  "connections": {
+    "Webhook Academy Reviews": {
+      "main": [
+        [
+          {
+            "node": "Validate Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Review": {
+      "main": [
+        [
+          {
+            "node": "Is Valid Review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Valid Review?": {
+      "main": [
+        [
+          {
+            "node": "Append Review Queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Invalid Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Review Queue": {
+      "main": [
+        [
+          {
+            "node": "Respond Review OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

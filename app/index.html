@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVBoy Academy — Sites, Lojas, IA &amp; Automação n8n</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">CVBoy Academy</span>
+        <span class="brand-sub">Web • Lojas • IA &amp; n8n</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="lang-btn active" data-lang="pt">PT</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="cv">CV</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="pill" id="heroPill"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <p class="hero-note" id="heroNote"></p>
+
+          <div class="cta-row">
+            <a href="#inscricao" class="btn btn-primary" id="ctaEnroll"></a>
+            <a href="https://digitalizagencia.cvboyrecords.com/" class="btn btn-secondary" id="ctaSession" target="_blank" rel="noopener noreferrer"></a>
+            <a href="#" class="btn btn-whatsapp" id="ctaWhatsapp" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2 id="quickCardTitle"></h2>
+          <ul class="check-list" id="quickCardList"></ul>
+          <div class="mini-callout" id="quickCardFooter"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" id="tracksTitle"></h2>
+        <p class="section-sub" id="tracksSub"></p>
+        <div class="cards-3" id="tracksGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title" id="formatsTitle"></h2>
+        <p class="section-sub" id="formatsSub"></p>
+        <div class="cards-2" id="formatsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="inscricao">
+      <div class="container form-layout">
+        <div>
+          <h2 class="section-title" id="formTitle"></h2>
+          <p class="section-sub" id="formSub"></p>
+          <div class="rgpd-box">
+            <h3 id="rgpdTitle"></h3>
+            <p id="rgpdText"></p>
+          </div>
+        </div>
+
+        <form id="academyForm" class="lead-form" novalidate>
+          <div class="field">
+            <label for="nome" id="lblNome"></label>
+            <input type="text" id="nome" name="nome" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="whatsapp" id="lblWhatsapp"></label>
+              <input type="tel" id="whatsapp" name="whatsapp" />
+            </div>
+            <div class="field">
+              <label for="email" id="lblEmail"></label>
+              <input type="email" id="email" name="email" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="perfil" id="lblPerfil"></label>
+              <select id="perfil" name="perfil"></select>
+            </div>
+            <div class="field">
+              <label for="modalidade" id="lblModalidade"></label>
+              <select id="modalidade" name="modalidade"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="faixaHoraria" id="lblHorario"></label>
+            <select id="faixaHoraria" name="faixaHoraria"></select>
+          </div>
+
+          <div class="field">
+            <label for="objetivo" id="lblObjetivo"></label>
+            <textarea id="objetivo" name="objetivo" rows="3" required></textarea>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="rgpdConsent" name="rgpdConsent" required />
+            <span id="lblRgpdCheck"></span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full" id="btnSubmit"></button>
+
+          <div id="formFeedback" class="feedback hidden" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="avaliacoes">
+      <div class="container">
+        <h2 class="section-title" id="reviewsTitle"></h2>
+        <p class="section-sub" id="reviewsSub"></p>
+
+        <div class="reviews-layout">
+          <div>
+            <div class="cards-2" id="approvedReviewsGrid"></div>
+            <p class="reviews-empty" id="reviewsEmptyNote"></p>
+          </div>
+
+          <form id="reviewForm" class="lead-form" novalidate>
+            <h3 class="subform-title" id="reviewFormTitle"></h3>
+
+            <div class="field">
+              <span class="field-label-span" id="lblStars"></span>
+              <div class="stars-picker" role="radiogroup" aria-label="Avaliação de 1 a 5 estrelas">
+                <button type="button" class="star-btn active" data-star="1" aria-label="1 estrela">★</button>
+                <button type="button" class="star-btn active" data-star="2" aria-label="2 estrelas">★</button>
+                <button type="button" class="star-btn active" data-star="3" aria-label="3 estrelas">★</button>
+                <button type="button" class="star-btn active" data-star="4" aria-label="4 estrelas">★</button>
+                <button type="button" class="star-btn active" data-star="5" aria-label="5 estrelas">★</button>
+                <span class="stars-value" id="starsValueText">5 / 5</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="revNome" id="lblRevNome"></label>
+              <input type="text" id="revNome" name="revNome" required />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="revPerfil" id="lblRevPerfil"></label>
+                <select id="revPerfil" name="revPerfil"></select>
+              </div>
+              <div class="field">
+                <label for="revModalidade" id="lblRevModalidade"></label>
+                <select id="revModalidade" name="revModalidade"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="revComentario" id="lblRevComentario"></label>
+              <textarea id="revComentario" name="revComentario" rows="3" required></textarea>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="revRgpdConsent" name="revRgpdConsent" required />
+              <span id="lblRevRgpd"></span>
+            </label>
+
+            <button type="submit" class="btn btn-secondary btn-full" id="btnReviewSubmit"></button>
+            <div id="reviewFeedback" class="feedback hidden" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="section-title" id="faqTitle"></h2>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrand"></strong>
+        <p id="footerDisclaimer"></p>
+      </div>
+      <div class="footer-links">
+        <a href="https://digitalizagencia.cvboyrecords.com/" target="_blank" rel="noopener noreferrer" id="footerBookingLink"></a>
+        <a href="#inscricao" id="footerFormLink"></a>
+        <a href="#avaliacoes" id="footerReviewsLink"></a>
+        <a href="#" id="footerWaLink" target="_blank" rel="noopener noreferrer">WhatsApp: 0033751370352</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
