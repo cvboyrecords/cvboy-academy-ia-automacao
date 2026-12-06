@@ -94,6 +94,7 @@ const COPY = {
     ],
     footerBrand: "CVBoy Academy • RGPD & Transparência",
     footerDisclaimer: "Formação e apoio em tecnologia, sites e automação para vários setores com revisão humana. Sem recolha de dados sensíveis nem promessas de ganhos garantidos.",
+    footerCopyright: "© 2027 CVBoy Academy • Todos os direitos reservados",
     footerBookingLink: "Agendar sessão",
     footerFormLink: "Ir para inscrição",
     footerReviewsLink: "Avaliações",
@@ -186,6 +187,7 @@ const COPY = {
     ],
     footerBrand: "CVBoy Academy • RGPD & Transparence",
     footerDisclaimer: "Formation et accompagnement web, systèmes et automatisation tous secteurs avec revue humaine. Pas de collecte de données sensibles ni de promesse de gain garanti.",
+    footerCopyright: "© 2027 CVBoy Academy • Tous droits réservés",
     footerBookingLink: "Réserver une session",
     footerFormLink: "Aller à l'inscription",
     footerReviewsLink: "Avis",
@@ -278,6 +280,7 @@ const COPY = {
     ],
     footerBrand: "CVBoy Academy • GDPR & Transparency",
     footerDisclaimer: "Practical training and build support across industries with human review. No sensitive data collection or guaranteed income claims.",
+    footerCopyright: "© 2027 CVBoy Academy • All rights reserved",
     footerBookingLink: "Book a session",
     footerFormLink: "Go to form",
     footerReviewsLink: "Reviews",
@@ -287,33 +290,33 @@ const COPY = {
     errSend: "Could not send right now. Message WhatsApp 0033751370352 or book on https://digitalizagencia.cvboyrecords.com/."
   },
   cv: {
-    heroPill: "Formaçon prátiku • Site, Loja, IA & n8n • Online i Prizencial",
-    heroTitle: "Aprende faze site, sistema i automason — ôu poi teknologia ta djuda bu negócio kria.",
-    heroLead: "Pa ken ki krê faze extra dinhero ôu ganha sabedoria pa trabadja pa kliente, pa donu di loja ki krê organiza, i pa ken ki krê manda faze prontu.",
-    heroNote: "Valor ta konxedu dipôs di konbersa ôu sesson (ka ten tabela fixu na página). Foku na sabedoria prátiku — sem promete ganho fácil ôu trabadju garantidu.",
+    heroPill: "Formaçon prátiku • Tudu sector • Site, Sistema, IA & n8n • Online i Prizencial",
+    heroTitle: "Aprende faze site, sistema i automason — ôu poi teknologia ta organiza i djuda kalker negócio kria.",
+    heroLead: "Pa ken ki krê faze extra dinhero ôu ganha sabedoria pa kliente, pa skritóriu, loja i negócio di kalker setor (Advogadu, Contabilista, Clínika, Sirviçu, Comérciu) i pa ken ki krê manda faze prontu.",
+    heroNote: "Primeru nu ta konbersa ôu marka sesson pa alinha bu objetivu (ka ten tabela fixu na página). Kumeça na kel simples na prátika — sem promete ganho fácil ôu trabadju garantidu.",
     ctaEnroll: "Inskreve / Pedi Info",
     ctaSession: "Marka Sesson",
     ctaWhatsapp: "WhatsApp: 0033751370352",
-    waMessage: "Bô! N bén di CVBoy Academy i n krê konberça sobri formaçon, sesson ôu prujetu.",
+    waMessage: "Bô! N bén di CVBoy Academy i n krê konberça sobri formaçon, sesson ôu prujetu pa nha sector.",
     quickCardTitle: "Pamodi kumeça goci?",
     quickCardList: [
       "4 língua: Kriolu Kabuverdianu, Português, Francês i Inglês",
-      "Aula online i prizencial na vários hora di dia",
-      "Aprende pa ganha extra dinhero/kliente ôu pa bu própi loja",
-      "Kontaktu dirétu na WhatsApp i marka sesson fácil"
+      "Ta sirbi pa kalker setor: skritóriu, advogadu, contabilista, loja, sirviçu i extra dinhero",
+      "Aula online i prizencial na vários hora di dia, ta kumeça na kel simples",
+      "Sem disizon na skuru: bu ta alinha na konbersa/sesson ôu WhatsApp"
     ],
     quickCardFooter: "Ten dúvida? Fala dirétu na WhatsApp 0033751370352 ôu marka sesson.",
-    tracksTitle: "Três kaminhu klaru na mésmu página",
-    tracksSub: "Skodje kel ki ta sirbi bu objetivu goci.",
+    tracksTitle: "Três kaminhu klaru pa kalker sector",
+    tracksSub: "Skodje kaminhu ki ta sirbi bu objetivu goci — di primeru passu prátiku té delega.",
     tracks: [
-      { title: "Partikular i Extra Dinhero", text: "Aprende faze site, struturas di loja i fluxu prátiku pa faze extra dinhero ôu fortalece bu perfil." },
-      { title: "Donu di Loja i Negósio", text: "Aprende faze site, atendimentu i organizaçon ta trabadja pa bu loja ku akompanhamentu." },
-      { title: "N Krê Pa Nhos Faze", text: "Si bu preferi manda faze site, sistema ô automason prontu, marka sesson i pedi orçaméntu." }
+      { title: "Partikular i Extra Dinhero", text: "Aprende faze site, página di kaptura i fluxu prátiku passu a passu pa faze extra dinhero ôu trabadja pa kliente di vários sector." },
+      { title: "Empresas, Skritóriu i Tudu Sector", text: "Aplika site, triagen di pididu, markaçon i organizaçon na skritóriu (advogadu, contabilista), loja, clínika ôu sirviçu ku revizon humanu." },
+      { title: "N Krê Pa Nhos Faze", text: "Si bu preferi delega site, sistema ôu automason pa bu negócio ôu skritóriu, marka sesson i pedi orçaméntu dirétu." }
     ],
-    formatsTitle: "Formatu i hora ki ta encaxa ku bu rotina",
-    formatsSub: "Jeitu fácil pa ken ki ta trabadja, studa ôu toma kónta di loja.",
+    formatsTitle: "Formatu, etapas i hora ki ta encaxa ku bu rotina",
+    formatsSub: "Avansa pa etapas prátiku — intende bazi, monta kuzas útil i ajusta ku akompanhamentu.",
     formats: [
-      { title: "Online + Prizencial", text: "Participa online di kalker lugar ôu marka sesson prizençial hora ki da." },
+      { title: "Online + Prizencial pa Etapas", text: "Kumeça na kel simples online ôu na sesson prizençial, ku foku na prátika real i revizon humanu." },
       { title: "Tudu hora di dia", text: "Cidadi/manhã, tardi, noti dipôs di trabadju i fin-di-simana." }
     ],
     formTitle: "Inskrison, Sesson ôu Orçaméntu",
@@ -326,18 +329,18 @@ const COPY = {
     lblPerfil: "Objetivu / Perfil",
     lblModalidade: "Formatu",
     lblHorario: "Hora ki bu ta preferi",
-    lblObjetivo: "Kuzê ki bu krê aprende ôu rezolve? *",
-    lblRgpdCheck: "N ta aceta política di dadu (RGPD) pa uza es kontaktu pa respóndi sobri formaçon, sesson ôu orçaméntu. *",
+    lblObjetivo: "Kal ki é bu sector i kuzê ki bu krê aprende, organiza ôu rezolve? *",
+    lblRgpdCheck: "N ta aceta política di dadu (RGPD) pa uza ês kontaktu pa respóndi sobri formaçon, sesson ôu orçaméntu. *",
     btnSubmit: "Manda pididu",
     btnSending: "Ta manda...",
     profiles: [
-      { value: "particular_renda_extra", label: "Partikular — n'krê prende faze site/sistema pa bendi ôu extra dinhero" },
-      { value: "dono_loja_negocio", label: "Donu di loja / negóçio — uza na nha negóçio" },
-      { value: "encomenda_direta", label: "N krê manda faze prontu (site / loja / automason)" }
+      { value: "particular_renda_extra", label: "Partikular — n'krê prende faze site/sistema pa kliente ôu extra dinhero" },
+      { value: "negocio_escritorio_setor", label: "Negóçio / Skritóriu / Setor — aplika (advogacia, kontabilidadi, loja, sirviçu)" },
+      { value: "encomenda_direta", label: "N krê manda faze prontu (site / sistema / automason)" }
     ],
     modalities: [
       { value: "online", label: "Online" },
-      { value: "presencial", label: "Prizensial" },
+      { value: "presencial", label: "Prizencial" },
       { value: "ambos", label: "Online ôu Prizencial (fléksivel)" }
     ],
     schedules: [
@@ -363,20 +366,21 @@ const COPY = {
     revFail: "Ka da pa manda avaliaçon goci. Torna tenta dipôs.",
     faqTitle: "Perguntas Freqüente (FAQ)",
     faqs: [
-      { q: "Preçu ta parce na página?", a: "Nau. Valor ta konchedu dipôs di konbersa ôu sesson, sima formatu (online ô prizencial), akompanhamentu i objetivu." },
-      { q: "N meste ten negócio dja pa n inskreve?", a: "Nau. Bu pode inskreve pa prende faze site i sistema pa extra dinhero/kliente ôu pa bu própi loja." },
-      { q: "Ta garanti trabadju ô lukru automátiku?", a: "Nau. Foku é sabedoria prátiku i organizason; rezultadu ta depende di prátika di kada alunu." },
-      { q: "Na ki língua n pode akompanha?", a: "Página ten Kriolu Kabuverdianu, Português, Francês i Inglês." }
+      { q: "Preçu ta parce na página?", a: "Nau. Primeru nu ta alinha bu objetivu na konbersa ôu sesson; valor ta definidu konformi formatu (online ôu prizencial), acompanhamentu ôu tamanhu di prujetu." },
+      { q: "Ta sirbi sô pa loja ôu tanbê pa outrus sector?", a: "Ta sirbi pa kalker sector di atividadi — skritóriu di advogacia, contabilidadi, clínika, imobiliáriu, restauraçon, construçon, komérciu ôu sirviçu — i tanbê pa ken ki krê aprende pa extra dinhero." },
+      { q: "Ta garanti trabadju ôu lukru automátiku?", a: "Nau. Foku é insina sabedoria prátiku, triajen i organizaçon ku revizon humanu; rezultadu ta depende di prátika di kada alunu." },
+      { q: "Na ki língua n pode acompanha?", a: "Página ten Kriolu Kabuverdianu, Português, Francês i Inglês." }
     ],
     footerBrand: "CVBoy Academy • RGPD & Transparéncia",
-    footerDisclaimer: "Formaçon i apoiu na site, sistema i automason ku revizon humanu. Sen pega dadu sensível i sen promete ganho garantidu.",
+    footerDisclaimer: "Formaçon i apoiu na site, sistema i automason pa vários setor ku revizon humanu. Sem pega dadu sensível i sen promete ganho garantidu.",
+    footerCopyright: "© 2027 CVBoy Academy • Tudu direitu rezervadu",
     footerBookingLink: "Marka sesson",
     footerFormLink: "Bai pa inskriçon",
     footerReviewsLink: "Avaliaçon",
     errRequired: "Prenchi nómi, objectivu i aceta política RGPD.",
     errContact: "Poi pelumenus un WhatsApp/telefoni ôu un e-mail válidu pa nu pode respóndi.",
     okSent: "Pididu gravadu ku suséssu! Odja bu kontaktu i marka sesson na https://digitalizagencia.cvboyrecords.com/.",
-    errSend: "Ka da pa manda goci. Fala na WhatsApp 0033751370352 ô marka na https://digitalizagencia.cvboyrecords.com/."
+    errSend: "Ka da pa manda goci. Fala na WhatsApp 0033751370352 ôu marka na https://digitalizagencia.cvboyrecords.com/."
   }
 };
 
@@ -536,6 +540,7 @@ function applyLanguage(lang) {
 
   document.getElementById("footerBrand").textContent = t.footerBrand;
   document.getElementById("footerDisclaimer").textContent = t.footerDisclaimer;
+  document.getElementById("footerCopyright").textContent = t.footerCopyright;
   document.getElementById("footerBookingLink").textContent = t.footerBookingLink;
   document.getElementById("footerFormLink").textContent = t.footerFormLink;
   document.getElementById("footerReviewsLink").textContent = t.footerReviewsLink;
