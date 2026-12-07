@@ -1,7 +1,16 @@
+const UTM_QUERY = "utm_source=academy&utm_medium=landing&utm_campaign=cvboy_academy";
+
+function withUtm(baseUrl) {
+  const sep = baseUrl.includes("?") ? "&" : "?";
+  return `${baseUrl}${sep}${UTM_QUERY}`;
+}
+
 const CONFIG = {
   whatsappNumber: "33751370352",
-  sessionBookingUrl: "https://agenda-online.cvboyrecords.com/",
-  agencyUrl: "https://digitalizagencia.cvboyrecords.com/",
+  academyPublicUrl: "https://academy.cvboyrecords.com/",
+  sessionBookingUrl: withUtm("https://agenda-online.cvboyrecords.com/"),
+  agencyUrl: withUtm("https://digitalizagencia.cvboyrecords.com/"),
+  mainSiteUrl: withUtm("https://www.cvboyrecords.com/"),
   n8nLeadsWebhookUrl: "https://brain.cvboyrecords.com/webhook/cvboy-academy-leads",
   n8nReviewsWebhookUrl: "https://brain.cvboyrecords.com/webhook/cvboy-academy-reviews"
 };
@@ -19,6 +28,8 @@ const COPY = {
     ctaSession: "Agenda Online (Google Meet)",
     ctaWhatsapp: "Falar no WhatsApp",
     footerWaLabel: "WhatsApp",
+    copyBtnLabel: "Copiar link",
+    copyBtnDone: "Link copiado!",
     waMessage: "Olá! Vim da CVBoy Academy e gostaria de falar sobre formação, sessão ou projeto para o meu perfil/setor.",
     quickCardTitle: "Por que começar agora?",
     quickCardList: [
@@ -98,6 +109,7 @@ const COPY = {
     footerCopyright: "© 2027 CVBoy Academy • Todos os direitos reservados",
     footerBookingLink: "Agenda Online",
     footerAgencyLink: "Agência Digital",
+    footerMainSiteLink: "CVBoy Records",
     footerFormLink: "Ir para inscrição",
     footerReviewsLink: "Avaliações",
     errRequired: "Preenche o nome, o objetivo e aceita a política de dados (RGPD).",
@@ -114,6 +126,8 @@ const COPY = {
     ctaSession: "Agenda en ligne (Google Meet)",
     ctaWhatsapp: "Discuter sur WhatsApp",
     footerWaLabel: "WhatsApp",
+    copyBtnLabel: "Copier le lien",
+    copyBtnDone: "Lien copié !",
     waMessage: "Bonjour ! Je viens de CVBoy Academy et j'aimerais échanger sur une formation, une session ou un projet pour mon secteur.",
     quickCardTitle: "Pourquoi commencer maintenant ?",
     quickCardList: [
@@ -193,6 +207,7 @@ const COPY = {
     footerCopyright: "© 2027 CVBoy Academy • Tous droits réservés",
     footerBookingLink: "Agenda en ligne",
     footerAgencyLink: "Agence Digitale",
+    footerMainSiteLink: "CVBoy Records",
     footerFormLink: "Aller à l'inscription",
     footerReviewsLink: "Avis",
     errRequired: "Veuillez renseigner votre nom, votre objectif et accepter la politique RGPD.",
@@ -209,6 +224,8 @@ const COPY = {
     ctaSession: "Online Agenda (Google Meet)",
     ctaWhatsapp: "Chat on WhatsApp",
     footerWaLabel: "WhatsApp",
+    copyBtnLabel: "Copy link",
+    copyBtnDone: "Link copied!",
     waMessage: "Hello! I came from CVBoy Academy and would like to discuss training, a session, or a project for my industry.",
     quickCardTitle: "Why get started now?",
     quickCardList: [
@@ -288,6 +305,7 @@ const COPY = {
     footerCopyright: "© 2027 CVBoy Academy • All rights reserved",
     footerBookingLink: "Online Agenda",
     footerAgencyLink: "Digital Agency",
+    footerMainSiteLink: "CVBoy Records",
     footerFormLink: "Go to form",
     footerReviewsLink: "Reviews",
     errRequired: "Please enter your name, goal, and accept the GDPR data policy.",
@@ -304,6 +322,8 @@ const COPY = {
     ctaSession: "Agenda Online (Google Meet)",
     ctaWhatsapp: "Fala na WhatsApp",
     footerWaLabel: "WhatsApp",
+    copyBtnLabel: "Kopia link",
+    copyBtnDone: "Link kopiadu!",
     waMessage: "Bô! N bén di CVBoy Academy i n krê konberça sobri formaçon, sesson ôu prujetu pa nha sector.",
     quickCardTitle: "Pamodi kumeça goci?",
     quickCardList: [
@@ -383,6 +403,7 @@ const COPY = {
     footerCopyright: "© 2027 CVBoy Academy • Tudu direitu rezervadu",
     footerBookingLink: "Agenda Online",
     footerAgencyLink: "Agência Digital",
+    footerMainSiteLink: "CVBoy Records",
     footerFormLink: "Bai pa inskriçon",
     footerReviewsLink: "Avaliaçon",
     errRequired: "Prenchi nómi, objectivu i aceta política RGPD.",
@@ -396,6 +417,7 @@ let currentLang = "pt";
 let selectedStars = 5;
 let isSubmittingLead = false;
 let isSubmittingReview = false;
+let lastCtaOrigin = "formulario_inscricao";
 
 function populateSelect(selectEl, options) {
   const prev = selectEl.value;
@@ -555,8 +577,11 @@ function applyLanguage(lang) {
   document.getElementById("footerBookingLink").href = CONFIG.sessionBookingUrl;
   document.getElementById("footerAgencyLink").textContent = t.footerAgencyLink;
   document.getElementById("footerAgencyLink").href = CONFIG.agencyUrl;
+  document.getElementById("footerMainSiteLink").textContent = t.footerMainSiteLink;
+  document.getElementById("footerMainSiteLink").href = CONFIG.mainSiteUrl;
   document.getElementById("footerFormLink").textContent = t.footerFormLink;
   document.getElementById("footerReviewsLink").textContent = t.footerReviewsLink;
+  document.getElementById("footerCopyBtn").textContent = t.copyBtnLabel;
 }
 
 document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -568,6 +593,27 @@ document.querySelectorAll(".star-btn").forEach((btn) => {
     selectedStars = Number(btn.dataset.star) || 5;
     renderStarsPicker();
   });
+});
+
+document.getElementById("ctaEnroll").addEventListener("click", () => {
+  lastCtaOrigin = "hero_cta_inscrever";
+});
+
+document.getElementById("footerFormLink").addEventListener("click", () => {
+  lastCtaOrigin = "footer_cta_inscrever";
+});
+
+document.getElementById("footerCopyBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("footerCopyBtn");
+  try {
+    await navigator.clipboard.writeText(CONFIG.academyPublicUrl);
+    btn.textContent = COPY[currentLang].copyBtnDone;
+    setTimeout(() => {
+      btn.textContent = COPY[currentLang].copyBtnLabel;
+    }, 2200);
+  } catch (err) {
+    // Fallback silencioso se o browser bloquear clipboard
+  }
 });
 
 const form = document.getElementById("academyForm");
@@ -624,7 +670,7 @@ form.addEventListener("submit", async (e) => {
     nome,
     whatsapp,
     email: hasValidEmail ? email : "",
-    origem_cta: "formulario_inscricao",
+    origem_cta: lastCtaOrigin,
     estado_contacto: "novo",
     notas_internas: "RGPD confirmado",
     rgpd_consentido: true
@@ -639,6 +685,7 @@ form.addEventListener("submit", async (e) => {
     if (!res.ok) throw new Error("Webhook error");
     showFeedback(feedback, "ok", t.okSent);
     form.reset();
+    lastCtaOrigin = "formulario_inscricao";
     applyLanguage(currentLang);
   } catch (err) {
     showFeedback(feedback, "err", t.errSend);
