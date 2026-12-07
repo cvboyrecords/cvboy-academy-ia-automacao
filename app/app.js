@@ -1,7 +1,7 @@
 const CONFIG = {
   whatsappNumber: "33751370352",
-  whatsappDisplay: "0033751370352",
-  sessionBookingUrl: "https://digitalizagencia.cvboyrecords.com/",
+  sessionBookingUrl: "https://agenda-online.cvboyrecords.com/",
+  agencyUrl: "https://digitalizagencia.cvboyrecords.com/",
   n8nLeadsWebhookUrl: "https://brain.cvboyrecords.com/webhook/cvboy-academy-leads",
   n8nReviewsWebhookUrl: "https://brain.cvboyrecords.com/webhook/cvboy-academy-reviews"
 };
@@ -16,8 +16,9 @@ const COPY = {
     heroLead: "Para quem quer renda extra ou novas competências para clientes, para escritórios, lojas e negócios de qualquer setor (advogados, contabilistas, clínicas, serviços, comércio) e para quem prefere encomendar pronto.",
     heroNote: "Primeiro alinhamos o teu objetivo numa conversa ou sessão (sem tabela fixa na página). Começa pelo simples na prática — sem promessa de lucro automático ou emprego garantido.",
     ctaEnroll: "Inscrever / Pedir Info",
-    ctaSession: "Marcar Sessão",
-    ctaWhatsapp: "WhatsApp: 0033751370352",
+    ctaSession: "Agenda Online (Google Meet)",
+    ctaWhatsapp: "Falar no WhatsApp",
+    footerWaLabel: "WhatsApp",
     waMessage: "Olá! Vim da CVBoy Academy e gostaria de falar sobre formação, sessão ou projeto para o meu perfil/setor.",
     quickCardTitle: "Por que começar agora?",
     quickCardList: [
@@ -26,7 +27,7 @@ const COPY = {
       "Aulas online e presenciais em várias faixas horárias, começando pelo simples",
       "Sem decisão no escuro: alinhas o formato em conversa/sessão ou WhatsApp"
     ],
-    quickCardFooter: "Dúvidas rápidas? Fala direto no WhatsApp 0033751370352 ou marca sessão.",
+    quickCardFooter: "Dúvidas rápidas? Fala connosco pelo botão do WhatsApp ou agenda sessão online.",
     tracksTitle: "Três caminhos claros para qualquer setor",
     tracksSub: "Escolhe o caminho que faz sentido para ti hoje — do primeiro passo prático à delegação.",
     tracks: [
@@ -95,13 +96,14 @@ const COPY = {
     footerBrand: "CVBoy Academy • RGPD & Transparência",
     footerDisclaimer: "Formação e apoio em tecnologia, sites e automação para vários setores com revisão humana. Sem recolha de dados sensíveis nem promessas de ganhos garantidos.",
     footerCopyright: "© 2027 CVBoy Academy • Todos os direitos reservados",
-    footerBookingLink: "Agendar sessão",
+    footerBookingLink: "Agenda Online",
+    footerAgencyLink: "Agência Digital",
     footerFormLink: "Ir para inscrição",
     footerReviewsLink: "Avaliações",
     errRequired: "Preenche o nome, o objetivo e aceita a política de dados (RGPD).",
     errContact: "Indica pelo menos um WhatsApp/telefone ou um e-mail válido para podermos responder.",
-    okSent: "Pedido registado com sucesso! Verifica o teu contacto e, se quiseres, podes marcar sessão em https://digitalizagencia.cvboyrecords.com/.",
-    errSend: "Não foi possível enviar agora. Fala direto pelo WhatsApp 0033751370352 ou marca em https://digitalizagencia.cvboyrecords.com/."
+    okSent: "Pedido registado com sucesso! Verifica o teu contacto e, se quiseres, podes marcar sessão em https://agenda-online.cvboyrecords.com/ ou visitar https://digitalizagencia.cvboyrecords.com/.",
+    errSend: "Não foi possível enviar agora. Fala pelo botão do WhatsApp ou agenda em https://agenda-online.cvboyrecords.com/."
   },
   fr: {
     heroPill: "Formation pratique • Tous secteurs • Sites, Systèmes, IA & n8n • En ligne et Présentiel",
@@ -109,8 +111,9 @@ const COPY = {
     heroLead: "Pour celles et ceux qui visent un complément de revenu ou des compétences clients, pour les cabinets, boutiques et entreprises de tous secteurs (avocats, comptables, services, commerce) et pour ceux qui souhaitent déléguer.",
     heroNote: "Échange ou session d'alignement avant toute décision (aucun tarif fixe affiché). Avancez étape par étape — sans promesse de gain automatique ni d'emploi garanti.",
     ctaEnroll: "S'inscrire / Demander des infos",
-    ctaSession: "Réserver une session",
-    ctaWhatsapp: "WhatsApp : 0033751370352",
+    ctaSession: "Agenda en ligne (Google Meet)",
+    ctaWhatsapp: "Discuter sur WhatsApp",
+    footerWaLabel: "WhatsApp",
     waMessage: "Bonjour ! Je viens de CVBoy Academy et j'aimerais échanger sur une formation, une session ou un projet pour mon secteur.",
     quickCardTitle: "Pourquoi commencer maintenant ?",
     quickCardList: [
@@ -119,7 +122,7 @@ const COPY = {
       "Cours en ligne et en présentiel sur plusieurs créneaux, en commençant simplement",
       "Décision éclairée après échange/session ou contact direct WhatsApp"
     ],
-    quickCardFooter: "Une question rapide ? Écrivez directement sur WhatsApp 0033751370352 ou réservez une session.",
+    quickCardFooter: "Une question rapide ? Utilisez le bouton WhatsApp ou réservez une session en ligne.",
     tracksTitle: "Trois parcours clairs pour tous les secteurs",
     tracksSub: "Choisissez le parcours adapté à votre situation aujourd'hui.",
     tracks: [
@@ -188,13 +191,14 @@ const COPY = {
     footerBrand: "CVBoy Academy • RGPD & Transparence",
     footerDisclaimer: "Formation et accompagnement web, systèmes et automatisation tous secteurs avec revue humaine. Pas de collecte de données sensibles ni de promesse de gain garanti.",
     footerCopyright: "© 2027 CVBoy Academy • Tous droits réservés",
-    footerBookingLink: "Réserver une session",
+    footerBookingLink: "Agenda en ligne",
+    footerAgencyLink: "Agence Digitale",
     footerFormLink: "Aller à l'inscription",
     footerReviewsLink: "Avis",
     errRequired: "Veuillez renseigner votre nom, votre objectif et accepter la politique RGPD.",
     errContact: "Indiquez au moins un numéro WhatsApp/téléphone ou une adresse e-mail valide.",
-    okSent: "Demande enregistrée ! Consultez votre confirmation et réservez une session sur https://digitalizagencia.cvboyrecords.com/.",
-    errSend: "Envoi impossible pour le moment. Écrivez sur WhatsApp 0033751370352 ou réservez sur https://digitalizagencia.cvboyrecords.com/."
+    okSent: "Demande enregistrée ! Consultez votre confirmation et réservez sur https://agenda-online.cvboyrecords.com/ ou visitez https://digitalizagencia.cvboyrecords.com/.",
+    errSend: "Envoi impossible pour le moment. Utilisez le bouton WhatsApp ou réservez sur https://agenda-online.cvboyrecords.com/."
   },
   en: {
     heroPill: "Hands-on training • All industries • Websites, Systems, AI & n8n • Online & In-Person",
@@ -202,8 +206,9 @@ const COPY = {
     heroLead: "Built for people seeking extra income or client skills, offices, shops, and businesses across industries (lawyers, accountants, clinics, services, retail), and clients who prefer done-for-you builds.",
     heroNote: "Align your goal on a quick call or session first (no fixed public price table). Start simple in practice — no guaranteed job or automatic profit.",
     ctaEnroll: "Enroll / Request Info",
-    ctaSession: "Book a Session",
-    ctaWhatsapp: "WhatsApp: 0033751370352",
+    ctaSession: "Online Agenda (Google Meet)",
+    ctaWhatsapp: "Chat on WhatsApp",
+    footerWaLabel: "WhatsApp",
     waMessage: "Hello! I came from CVBoy Academy and would like to discuss training, a session, or a project for my industry.",
     quickCardTitle: "Why get started now?",
     quickCardList: [
@@ -212,7 +217,7 @@ const COPY = {
       "Online and in-person options across flexible time slots, starting simple",
       "Low-friction start via call/session or direct WhatsApp"
     ],
-    quickCardFooter: "Quick question? Message WhatsApp 0033751370352 directly or book a session.",
+    quickCardFooter: "Quick question? Use the WhatsApp button or book an online session.",
     tracksTitle: "Three clear paths across industries",
     tracksSub: "Choose the path that fits your goal today — from first steps to full delegation.",
     tracks: [
@@ -281,13 +286,14 @@ const COPY = {
     footerBrand: "CVBoy Academy • GDPR & Transparency",
     footerDisclaimer: "Practical training and build support across industries with human review. No sensitive data collection or guaranteed income claims.",
     footerCopyright: "© 2027 CVBoy Academy • All rights reserved",
-    footerBookingLink: "Book a session",
+    footerBookingLink: "Online Agenda",
+    footerAgencyLink: "Digital Agency",
     footerFormLink: "Go to form",
     footerReviewsLink: "Reviews",
     errRequired: "Please enter your name, goal, and accept the GDPR data policy.",
     errContact: "Please provide at least a WhatsApp/phone number or a valid email address.",
-    okSent: "Request recorded! Check your contact and book a session on https://digitalizagencia.cvboyrecords.com/.",
-    errSend: "Could not send right now. Message WhatsApp 0033751370352 or book on https://digitalizagencia.cvboyrecords.com/."
+    okSent: "Request recorded! Check your contact and book on https://agenda-online.cvboyrecords.com/ or visit https://digitalizagencia.cvboyrecords.com/.",
+    errSend: "Could not send right now. Use the WhatsApp button or book on https://agenda-online.cvboyrecords.com/."
   },
   cv: {
     heroPill: "Formaçon prátiku • Tudu sector • Site, Sistema, IA & n8n • Online i Prizencial",
@@ -295,8 +301,9 @@ const COPY = {
     heroLead: "Pa ken ki krê faze extra dinhero ôu ganha sabedoria pa kliente, pa skritóriu, loja i negócio di kalker setor (Advogadu, Contabilista, Clínika, Sirviçu, Comérciu) i pa ken ki krê manda faze prontu.",
     heroNote: "Primeru nu ta konbersa ôu marka sesson pa alinha bu objetivu (ka ten tabela fixu na página). Kumeça na kel simples na prátika — sem promete ganho fácil ôu trabadju garantidu.",
     ctaEnroll: "Inskreve / Pedi Info",
-    ctaSession: "Marka Sesson",
-    ctaWhatsapp: "WhatsApp: 0033751370352",
+    ctaSession: "Agenda Online (Google Meet)",
+    ctaWhatsapp: "Fala na WhatsApp",
+    footerWaLabel: "WhatsApp",
     waMessage: "Bô! N bén di CVBoy Academy i n krê konberça sobri formaçon, sesson ôu prujetu pa nha sector.",
     quickCardTitle: "Pamodi kumeça goci?",
     quickCardList: [
@@ -305,7 +312,7 @@ const COPY = {
       "Aula online i prizencial na vários hora di dia, ta kumeça na kel simples",
       "Sem disizon na skuru: bu ta alinha na konbersa/sesson ôu WhatsApp"
     ],
-    quickCardFooter: "Ten dúvida? Fala dirétu na WhatsApp 0033751370352 ôu marka sesson.",
+    quickCardFooter: "Ten dúvida? Fala através di botão di WhatsApp ôu marka sesson online.",
     tracksTitle: "Três kaminhu klaru pa kalker sector",
     tracksSub: "Skodje kaminhu ki ta sirbi bu objetivu goci — di primeru passu prátiku té delega.",
     tracks: [
@@ -367,20 +374,21 @@ const COPY = {
     faqTitle: "Perguntas Freqüente (FAQ)",
     faqs: [
       { q: "Preçu ta parce na página?", a: "Nau. Primeru nu ta alinha bu objetivu na konbersa ôu sesson; valor ta definidu konformi formatu (online ôu prizencial), acompanhamentu ôu tamanhu di prujetu." },
-      { q: "Ta sirbi sô pa loja ôu tanbê pa outrus sector?", a: "Ta sirbi pa kalker sector di atividadi — skritóriu di advogacia, contabilidadi, clínika, imobiliáriu, restauraçon, construçon, komérciu ôu sirviçu — i tanbê pa ken ki krê aprende pa extra dinhero." },
+      { q: "Ta sirbi sô pa loja ôu tanbê pa outrus sector?", a: "Ta sirbi pa kalker sector di atividadi — skritóriu di advokasia, kontabilidadi, klínika, imobiliáriu, restauraçon, construçon, komérciu ôu sirviçu — i tanbê pa ken ki krê aprende pa extra dinhero." },
       { q: "Ta garanti trabadju ôu lukru automátiku?", a: "Nau. Foku é insina sabedoria prátiku, triajen i organizaçon ku revizon humanu; rezultadu ta depende di prátika di kada alunu." },
       { q: "Na ki língua n pode acompanha?", a: "Página ten Kriolu Kabuverdianu, Português, Francês i Inglês." }
     ],
     footerBrand: "CVBoy Academy • RGPD & Transparéncia",
     footerDisclaimer: "Formaçon i apoiu na site, sistema i automason pa vários setor ku revizon humanu. Sem pega dadu sensível i sen promete ganho garantidu.",
     footerCopyright: "© 2027 CVBoy Academy • Tudu direitu rezervadu",
-    footerBookingLink: "Marka sesson",
+    footerBookingLink: "Agenda Online",
+    footerAgencyLink: "Agência Digital",
     footerFormLink: "Bai pa inskriçon",
     footerReviewsLink: "Avaliaçon",
     errRequired: "Prenchi nómi, objectivu i aceta política RGPD.",
     errContact: "Poi pelumenus un WhatsApp/telefoni ôu un e-mail válidu pa nu pode respóndi.",
-    okSent: "Pididu gravadu ku suséssu! Odja bu kontaktu i marka sesson na https://digitalizagencia.cvboyrecords.com/.",
-    errSend: "Ka da pa manda goci. Fala na WhatsApp 0033751370352 ôu marka na https://digitalizagencia.cvboyrecords.com/."
+    okSent: "Pididu gravadu ku suséssu! Odja bu kontaktu i marka sesson na https://agenda-online.cvboyrecords.com/ ôu odja https://digitalizagencia.cvboyrecords.com/.",
+    errSend: "Ka da pa manda goci. Fala na botão di WhatsApp ôu marka na https://agenda-online.cvboyrecords.com/."
   }
 };
 
@@ -403,10 +411,12 @@ function populateSelect(selectEl, options) {
   }
 }
 
-function updateWhatsappLinks(message) {
+function updateWhatsappLinks(message, footerLabel) {
   const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
   document.getElementById("ctaWhatsapp").href = url;
-  document.getElementById("footerWaLink").href = url;
+  const footerWa = document.getElementById("footerWaLink");
+  footerWa.href = url;
+  footerWa.textContent = footerLabel;
 }
 
 function renderStarsPicker() {
@@ -459,7 +469,7 @@ function applyLanguage(lang) {
   document.getElementById("ctaSession").textContent = t.ctaSession;
   document.getElementById("ctaSession").href = CONFIG.sessionBookingUrl;
   document.getElementById("ctaWhatsapp").textContent = t.ctaWhatsapp;
-  updateWhatsappLinks(t.waMessage);
+  updateWhatsappLinks(t.waMessage, t.footerWaLabel);
 
   document.getElementById("quickCardTitle").textContent = t.quickCardTitle;
   const qList = document.getElementById("quickCardList");
@@ -542,6 +552,9 @@ function applyLanguage(lang) {
   document.getElementById("footerDisclaimer").textContent = t.footerDisclaimer;
   document.getElementById("footerCopyright").textContent = t.footerCopyright;
   document.getElementById("footerBookingLink").textContent = t.footerBookingLink;
+  document.getElementById("footerBookingLink").href = CONFIG.sessionBookingUrl;
+  document.getElementById("footerAgencyLink").textContent = t.footerAgencyLink;
+  document.getElementById("footerAgencyLink").href = CONFIG.agencyUrl;
   document.getElementById("footerFormLink").textContent = t.footerFormLink;
   document.getElementById("footerReviewsLink").textContent = t.footerReviewsLink;
 }
