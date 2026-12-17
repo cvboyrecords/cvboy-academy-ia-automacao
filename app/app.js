@@ -26,7 +26,16 @@ const PROJECT_ITEMS = [
   { id: 16, cat: "sites", img: "./images/projetos/projeto-4.jpg", title: "Projeto 16 — Contratos & App de Prestação de Serviços", problem: "Formalizar acordos e condições de serviço demora ou gera falta de clareza entre partes.", solution: "Estrutura/aplicação orientada para preparar e organizar contratos de prestação de serviços." },
   { id: 17, cat: "automacao", img: "./images/projetos/projeto-12.jpg", title: "Projeto 17 — Controlo Digital de Trabalhadores & Equipa", problem: "Dificuldade em acompanhar presenças, tarefas ou turnos de equipa de forma simples.", solution: "Registo digital estruturado para acompanhamento operacional da equipa no dia a dia." },
   { id: 18, cat: "automacao", img: "./images/projetos/projeto-6.jpg", title: "Projeto 18 — Faturação & Extração Automática de Faturas", problem: "Digitar manualmente dados de faturas e documentos consome tempo e gera erros de transcrição.", solution: "Leitura e extração estruturada dos dados das faturas para agilizar a organização com revisão humana." },
-  { id: 19, cat: "automacao", img: "./images/projetos/projeto-9.jpg", title: "Projeto 19 — Triagem e Organização de E-mail", problem: "Caixa de entrada cheia mistura pedidos urgentes, faturas e dúvidas gerais sem prioridade.", solution: "Classificação e encaminhamento organizado das mensagens para resposta mais rápida e clara." }
+  { id: 19, cat: "automacao", img: "./images/projetos/projeto-9.jpg", title: "Projeto 19 — Triagem e Organização de E-mail", problem: "Caixa de entrada cheia mistura pedidos urgentes, faturas e dúvidas gerais sem prioridade.", solution: "Classificação e encaminhamento organizado das mensagens para resposta mais rápida e clara." },
+  { id: 20, cat: "automacao", img: "./images/projetos/projeto-2.jpg", title: "Projeto 20 — Cobrança e Lembretes de Pagamento", problem: "Mensalidades, faturas e renovações atrasam por falta de acompanhamento sistemático.", solution: "Fluxo de avisos e lembretes estruturados com confirmação e revisão humana." },
+  { id: 21, cat: "automacao", img: "./images/projetos/projeto-1.jpg", title: "Projeto 21 — Resposta Rápida e Qualificação de Clientes", problem: "Demora na primeira resposta faz potenciais clientes fecharem com a concorrência.", solution: "Captação imediata dos dados essenciais e encaminhamento direto para atendimento." },
+  { id: 22, cat: "automacao", img: "./images/projetos/projeto-12.jpg", title: "Projeto 22 — Relatórios Simples de Vendas e Pedidos", problem: "Dados espalhados dificultam ver o que entrou, o que está pendente e onde há gargalos.", solution: "Consolidação clara de indicadores e estados de pedido para decisão rápida." },
+  { id: 23, cat: "sites", img: "./images/projetos/projeto-8.jpg", title: "Projeto 23 — Onboarding e Recolha de Documentos", problem: "Pedir documentos e dados iniciais por mensagens soltas gera atrasos e idas e voltas.", solution: "Fluxo guiado de recolha e validação inicial de documentos ou fichas de cliente." },
+  { id: 24, cat: "sites", img: "./images/projetos/projeto-4.jpg", title: "Projeto 24 — Catálogo / Vitrine Ligada ao Atendimento", problem: "Oferta pouco clara obriga a explicar tudo do zero em cada conversa.", solution: "Página visual organizada por serviços/produtos ligada ao pedido ou orçamento." },
+  { id: 25, cat: "automacao", img: "./images/projetos/projeto-6.jpg", title: "Projeto 25 — Reativação de Clientes e Orçamentos Abertos", problem: "Orçamentos enviados e clientes antigos ficam esquecidos sem acompanhamento.", solution: "Rotina leve de recontacto e follow-up com validação humana para recuperar oportunidades." },
+  { id: 26, cat: "formandos", img: "./images/projetos/projeto-3.jpg", title: "Projeto 26 — Pós-Atendimento, Avaliações e Indicações", problem: "Após a entrega, o contacto acaba sem recolher feedback ou gerar novas recomendações.", solution: "Sequência simples pós-entrega para pedir avaliação e incentivar indicações naturais." },
+  { id: 27, cat: "automacao", img: "./images/projetos/projeto-11.jpg", title: "Projeto 27 — Controlo de Stocks, Encomendas e Entregas", problem: "Falhas de stock ou atrasos na entrega só são notados tarde demais.", solution: "Registo estruturado de entradas, saídas e alertas preventivos de reposição." },
+  { id: 28, cat: "automacao", img: "./images/projetos/projeto-13.jpg", title: "Projeto 28 — Central de Pedidos Para Equipas em Campo", problem: "Equipas fora do escritório reportam estados, fotos ou ocorrências de forma dispersa.", solution: "Canal único e estruturado para centralizar ocorrências e atualizações de campo." }
 ];
 
 
@@ -39,6 +48,15 @@ const PROBLEM_OPTIONS = {
     { value: "controlo_trabalhadores", label: "Controlo digital de trabalhadores / equipa" },
     { value: "faturacao_extraccao", label: "Faturação e extração automática de faturas" },
     { value: "triagem_email", label: "Triagem e organização de e-mail" },
+    { value: "cobranca_lembretes", label: "Cobrança e lembretes de pagamentos / renovações" },
+    { value: "qualificacao_resposta", label: "Resposta rápida e qualificação de novos clientes" },
+    { value: "relatorios_simples", label: "Relatórios simples de vendas, caixa e pedidos" },
+    { value: "onboarding_documentos", label: "Onboarding e recolha de documentos / fichas" },
+    { value: "catalogo_vitrine", label: "Catálogo / vitrine digital ligada ao atendimento" },
+    { value: "reativacao_clientes", label: "Reativação de clientes e orçamentos em aberto" },
+    { value: "pos_atendimento_avaliacoes", label: "Pós-atendimento, avaliações e indicações" },
+    { value: "stock_entregas", label: "Gestão de stocks, encomendas e entregas" },
+    { value: "equipas_campo", label: "Central de pedidos para equipas em campo / obra" },
 undefined
   ],
   fr: [
