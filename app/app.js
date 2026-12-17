@@ -1,4 +1,4 @@
-const WEBHOOK_URL = "https://n8n.srv1883573.hstgr.cloud/webhook/cvboy-academy-inscricao";
+const WEBHOOK_URL = "https://brain.cvboyrecords.com/webhook/cvboy-academy-leads";
 const REVIEW_WEBHOOK_URL = "https://n8n.srv1883573.hstgr.cloud/webhook/cvboy-academy-avaliacao";
 const WHATSAPP_NUMBER = "33751370352";
 const BOOKING_URL = "https://agenda-online.cvboyrecords.com/";
