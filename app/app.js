@@ -24,7 +24,9 @@ const PROJECT_ITEMS = [
   { id: 14, cat: "automacao", img: "./images/projetos/projeto-1.jpg", title: "Projeto 14 — Atendimento & Marcações 24 Horas", problem: "Pedidos de informação e marcações ficam parados fora de horas ou sobrecarregam a equipa.", solution: "Fluxo contínuo de acolhimento e agendamento estruturado com encaminhamento claro." },
   { id: 15, cat: "automacao", img: "./images/projetos/projeto-2.jpg", title: "Projeto 15 — Orçamento em Segundos (Devis Express)", problem: "Demora na preparação de orçamentos manuais faz perder clientes com intenção imediata.", solution: "Recolha rápida dos dados essenciais para gerar proposta/orçamento com rapidez e revisão." },
   { id: 16, cat: "sites", img: "./images/projetos/projeto-4.jpg", title: "Projeto 16 — Contratos & App de Prestação de Serviços", problem: "Formalizar acordos e condições de serviço demora ou gera falta de clareza entre partes.", solution: "Estrutura/aplicação orientada para preparar e organizar contratos de prestação de serviços." },
-  { id: 17, cat: "automacao", img: "./images/projetos/projeto-12.jpg", title: "Projeto 17 — Controlo Digital de Trabalhadores & Equipa", problem: "Dificuldade em acompanhar presenças, tarefas ou turnos de equipa de forma simples.", solution: "Registo digital estruturado para acompanhamento operacional da equipa no dia a dia." }
+  { id: 17, cat: "automacao", img: "./images/projetos/projeto-12.jpg", title: "Projeto 17 — Controlo Digital de Trabalhadores & Equipa", problem: "Dificuldade em acompanhar presenças, tarefas ou turnos de equipa de forma simples.", solution: "Registo digital estruturado para acompanhamento operacional da equipa no dia a dia." },
+  { id: 18, cat: "automacao", img: "./images/projetos/projeto-6.jpg", title: "Projeto 18 — Faturação & Extração Automática de Faturas", problem: "Digitar manualmente dados de faturas e documentos consome tempo e gera erros de transcrição.", solution: "Leitura e extração estruturada dos dados das faturas para agilizar a organização com revisão humana." },
+  { id: 19, cat: "automacao", img: "./images/projetos/projeto-9.jpg", title: "Projeto 19 — Triagem e Organização de E-mail", problem: "Caixa de entrada cheia mistura pedidos urgentes, faturas e dúvidas gerais sem prioridade.", solution: "Classificação e encaminhamento organizado das mensagens para resposta mais rápida e clara." }
 ];
 
 
@@ -34,7 +36,10 @@ const PROBLEM_OPTIONS = {
     { value: "atendimento_24h", label: "Atendimento e marcações 24 horas" },
     { value: "orcamento_segundos", label: "Orçamento em segundos (Devis Express)" },
     { value: "contratos_servicos", label: "Contratos de prestação de serviços / App" },
-    { value: "controlo_trabalhadores", label: "Controlo digital de trabalhadores / equipa" }
+    { value: "controlo_trabalhadores", label: "Controlo digital de trabalhadores / equipa" },
+    { value: "faturacao_extraccao", label: "Faturação e extração automática de faturas" },
+    { value: "triagem_email", label: "Triagem e organização de e-mail" },
+undefined
   ],
   fr: [
     { value: "geral_base", label: "Apprendre les bases / cadrer d'abord" },
