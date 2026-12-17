@@ -38,7 +38,6 @@ const PROJECT_ITEMS = [
   { id: 28, cat: "automacao", img: "./images/projetos/projeto-13.jpg", title: "Projeto 28 — Central de Pedidos Para Equipas em Campo", problem: "Equipas fora do escritório reportam estados, fotos ou ocorrências de forma dispersa.", solution: "Canal único e estruturado para centralizar ocorrências e atualizações de campo." }
 ];
 
-
 const PROBLEM_OPTIONS = {
   pt: [
     { value: "geral_base", label: "Aprender a base / alinhar primeiro" },
@@ -56,29 +55,61 @@ const PROBLEM_OPTIONS = {
     { value: "reativacao_clientes", label: "Reativação de clientes e orçamentos em aberto" },
     { value: "pos_atendimento_avaliacoes", label: "Pós-atendimento, avaliações e indicações" },
     { value: "stock_entregas", label: "Gestão de stocks, encomendas e entregas" },
-    { value: "equipas_campo", label: "Central de pedidos para equipas em campo / obra" },
-undefined
+    { value: "equipas_campo", label: "Central de pedidos para equipas em campo / obra" }
   ],
   fr: [
     { value: "geral_base", label: "Apprendre les bases / cadrer d'abord" },
     { value: "atendimento_24h", label: "Accueil et rendez-vous 24h/24" },
     { value: "orcamento_segundos", label: "Devis en quelques secondes (Devis Express)" },
     { value: "contratos_servicos", label: "Contrats de prestation / App contrats" },
-    { value: "controlo_trabalhadores", label: "Suivi digital des employés / équipe" }
+    { value: "controlo_trabalhadores", label: "Suivi digital des employés / équipe" },
+    { value: "faturacao_extraccao", label: "Facturation et extraction automatique de factures" },
+    { value: "triagem_email", label: "Tri et organisation des e-mails" },
+    { value: "cobranca_lembretes", label: "Relances et rappels de paiements / renouvellements" },
+    { value: "qualificacao_resposta", label: "Réponse rapide et qualification des prospects" },
+    { value: "relatorios_simples", label: "Tableaux et rapports simples de ventes / demandes" },
+    { value: "onboarding_documentos", label: "Onboarding et collecte de documents / dossiers" },
+    { value: "catalogo_vitrine", label: "Catalogue / vitrine reliée au contact direct" },
+    { value: "reativacao_clientes", label: "Réactivation clients et devis en attente" },
+    { value: "pos_atendimento_avaliacoes", label: "Suivi post-service, avis et recommandations" },
+    { value: "stock_entregas", label: "Suivi des stocks, commandes et livraisons" },
+    { value: "equipas_campo", label: "Centralisation des retours pour équipes terrain" }
   ],
   en: [
     { value: "geral_base", label: "Learn the basics / align first" },
     { value: "atendimento_24h", label: "24/7 support and bookings" },
     { value: "orcamento_segundos", label: "Quotes in seconds (Express Quote)" },
     { value: "contratos_servicos", label: "Service contracts / Contract app" },
-    { value: "controlo_trabalhadores", label: "Digital worker & team tracking" }
+    { value: "controlo_trabalhadores", label: "Digital worker & team tracking" },
+    { value: "faturacao_extraccao", label: "Invoicing and automatic invoice extraction" },
+    { value: "triagem_email", label: "Email triage and inbox organization" },
+    { value: "cobranca_lembretes", label: "Payment & renewal reminders and follow-ups" },
+    { value: "qualificacao_resposta", label: "Fast response and new lead qualification" },
+    { value: "relatorios_simples", label: "Simple sales, cash and request reports" },
+    { value: "onboarding_documentos", label: "Client onboarding and document collection" },
+    { value: "catalogo_vitrine", label: "Digital showcase / catalog linked to inquiry" },
+    { value: "reativacao_clientes", label: "Reactivating past clients and open quotes" },
+    { value: "pos_atendimento_avaliacoes", label: "Post-service follow-up, reviews and referrals" },
+    { value: "stock_entregas", label: "Stock, orders and delivery tracking" },
+    { value: "equipas_campo", label: "Request hub for field / on-site teams" }
   ],
   cv: [
     { value: "geral_base", label: "Prende bazi / linia primeru" },
     { value: "atendimento_24h", label: "Atendimentu i markason 24 óra" },
     { value: "orcamento_segundos", label: "Orsamentu na sigundu (Devis Express)" },
     { value: "contratos_servicos", label: "Kontratu di sirvisu / App di kontratu" },
-    { value: "controlo_trabalhadores", label: "Kontrolu dijitál di trabadjador / ekipa" }
+    { value: "controlo_trabalhadores", label: "Kontrolu dijitál di trabadjador / ekipa" },
+    { value: "faturacao_extraccao", label: "Faturason i strason outomátiku di fatura" },
+    { value: "triagem_email", label: "Triajen i organizason di e-mail" },
+    { value: "cobranca_lembretes", label: "Kobrason i lenbreti di pagamentu / renovason" },
+    { value: "qualificacao_resposta", label: "Resposta rápidu i kualifikason di novu klienti" },
+    { value: "relatorios_simples", label: "Ralatáriu sinples di venda, kaixa i pididu" },
+    { value: "onboarding_documentos", label: "Rekolha di dokumentu i ficha di entrada" },
+    { value: "catalogo_vitrine", label: "Katálogu / vitrini ligadu na atendimentu" },
+    { value: "reativacao_clientes", label: "Reativa klienti antigu i orsamentu abertu" },
+    { value: "pos_atendimento_avaliacoes", label: "Pós-atendimentu, avaliason i endikason" },
+    { value: "stock_entregas", label: "Kontrolu di stóki, enkomenda i entréga" },
+    { value: "equipas_campo", label: "Sentru di pididu pa ekipa na kampu / óbra" }
   ]
 };
 
@@ -145,8 +176,8 @@ const COPY = {
       { title: "Todas as faixas horárias", text: "Opções de manhã, tarde, noite / pós-laboral e fim de semana conforme disponibilidade." }
     ],
     projectsTitle: "Projetos, Formandos & Problemas Resolvidos",
-    projectsSub: "Clica para abrir os 2 vídeos e os 13 projetos/atividades (mantém a página curta e rápida).",
-    openMediaBtn: "Ver Vídeos & 13 Projetos",
+    projectsSub: "Clica para abrir os 2 vídeos e os projetos/casos práticos (mantém a página curta e rápida).",
+    openMediaBtn: "Ver Vídeos & Projetos",
     closeMediaBtn: "Fechar Vídeos & Projetos",
     video1Title: "Apresentação & Bastidores da Academia",
     video1Desc: "Visão geral da abordagem prática, organização e acompanhamento.",
@@ -217,9 +248,9 @@ const COPY = {
       { q: "Serve apenas para lojas ou também para outros setores?", a: "Serve para qualquer setor: escritórios de advogados, contabilistas, clínicas, serviços, comércio e particulares." },
       { q: "Em que idiomas posso acompanhar?", a: "Em Português, Francês, Inglês e Crioulo Cabo-Verdiano." }
     ],
-    footerBrand: "CV BOY RECORDS PRODUCTIONS • RGPD & Transparênsia",
-    footerDisclaimer: "Formação e apoio em tecnologia, sites e automação para vários setores com revisão humana. Sem recolha de dados sensíveis nem promessas de ganhos garantidos.",
-    footerCopyright: "© 2027 CVBoy Academy • Todos os direitos reservados",
+    footerBrand: "CV BOY RECORDS PRODUCTIONS • RGPD & Transparência",
+    footerDisclaimer: "Formação prática, criação de sites e automação com revisão humana. Dados tratados conforme o RGPD apenas para resposta ao pedido, agendamento ou orçamento — sem venda a terceiros. Para alterar ou eliminar dados, contacta-nos diretamente. Sem promessas de lucro automático ou emprego garantido.",
+    footerCopyright: "© 2027 CV BOY RECORDS PRODUCTIONS • Todos os direitos reservados",
     footerBookingLink: "Agenda Online",
     footerAgencyLink: "Agência Digital",
     footerMainSiteLink: "CVBoy Records",
@@ -307,8 +338,8 @@ const COPY = {
       { title: "Toutes plages horaires", text: "Matin, après-midi, soir et week-end selon disponibilité." }
     ],
     projectsTitle: "Projets, Apprenants & Problèmes Résolus",
-    projectsSub: "Cliquez pour ouvrir les 2 vidéos et les 13 projets.",
-    openMediaBtn: "Voir Vidéos & 13 Projets",
+    projectsSub: "Cliquez pour ouvrir les 2 vidéos et les projets pratiques.",
+    openMediaBtn: "Voir Vidéos & Projets",
     closeMediaBtn: "Masquer Vidéos & Projets",
     video1Title: "Présentation & Coulisses",
     video1Desc: "Aperçu de la méthode pratique et du suivi.",
@@ -468,8 +499,8 @@ const COPY = {
       { title: "Flexible time slots", text: "Morning, afternoon, evening, and weekend options." }
     ],
     projectsTitle: "Projects, Learners & Problems Solved",
-    projectsSub: "Click to open the 2 videos and 13 projects.",
-    openMediaBtn: "Show Videos & 13 Projects",
+    projectsSub: "Click to open the 2 videos and practical projects.",
+    openMediaBtn: "Show Videos & Projects",
     closeMediaBtn: "Hide Videos & Projects",
     video1Title: "Academy Overview",
     video1Desc: "Hands-on approach and guidance overview.",
@@ -629,8 +660,8 @@ const COPY = {
       { title: "Tudu faixa orária", text: "Palmanhan, tardi, noiti i fim di simana." }
     ],
     projectsTitle: "Prujetus, Alunus & Prublemas Rizolvidu",
-    projectsSub: "Klika pa abri 2 vídiu i 13 prujetu.",
-    openMediaBtn: "Odja Vídiu & 13 Prujetu",
+    projectsSub: "Klika pa abri 2 vídiu i prujetu prátiku.",
+    openMediaBtn: "Odja Vídiu & Prujetu",
     closeMediaBtn: "Fexa Vídiu & Prujetu",
     video1Title: "Aprezentason di Akademia",
     video1Desc: "Vizon di abordajen prátika.",
@@ -1033,7 +1064,6 @@ function applyLanguage(lang) {
   setText("lblModalidade", t.lblModalidade);
   setText("lblHorario", t.lblHorario);
   setText("lblProblemaPrioritario", t.lblProblemaPrioritario);
-  fillSelect("problemaPrioritario", PROBLEM_OPTIONS[lang] || PROBLEM_OPTIONS.pt);
   setText("lblObjetivo", t.lblObjetivo);
   setText("lblRgpdCheck", t.lblRgpdCheck);
   setText("btnSubmit", t.btnSubmit);
@@ -1041,6 +1071,7 @@ function applyLanguage(lang) {
   fillSelect("perfil", t.profiles);
   fillSelect("modalidade", t.modalities);
   fillSelect("faixaHoraria", t.schedules);
+  fillSelect("problemaPrioritario", PROBLEM_OPTIONS[lang] || PROBLEM_OPTIONS.pt);
 
   setText("reviewsTitle", t.reviewsTitle);
   setText("reviewsSub", t.reviewsSub);
