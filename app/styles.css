@@ -304,7 +304,7 @@ h1 {
 }
 
 .section-alt {
-  background: rgba(238, 248, 255, 0.72);
+  background: rgba(238, 248, 255, 0.42);
 }
 
 .section-title {
@@ -1036,4 +1036,8 @@ h1 {
   .build-box {
     grid-template-columns: 1fr;
   }
+}
+
+h1, .section-title {
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
 }
