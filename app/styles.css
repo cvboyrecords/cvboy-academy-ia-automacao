@@ -31,7 +31,7 @@ body {
   background-color: #0b1624;
   background-image: linear-gradient(180deg, rgba(10, 20, 35, 0.42), rgba(10, 20, 35, 0.56)), url('./images/bg-academy.jpg');
   background-size: cover;
-  background-position: center 15%;
+  background-position: center 6%;
   background-attachment: fixed;
   color: var(--ink);
   line-height: 1.55;
