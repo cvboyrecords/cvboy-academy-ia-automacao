@@ -20,8 +20,44 @@ const PROJECT_ITEMS = [
   { id: 10, cat: "formandos", img: "./images/projetos/projeto-10.jpg", title: "Projeto 10 — Mentoria e Resolução de Bloqueios", problem: "Pequenos erros técnicos ou de estrutura travam o avanço durante horas.", solution: "Diagnóstico direto do ponto de bloqueio e correção guiada." },
   { id: 11, cat: "sites", img: "./images/projetos/projeto-11.jpg", title: "Projeto 11 — Estrutura de Captação e Contacto", problem: "Visitantes interessados não sabem qual é o próximo passo para avançar.", solution: "Botões objetivos para inscrição, agenda online e WhatsApp em toda a jornada." },
   { id: 12, cat: "automacao", img: "./images/projetos/projeto-12.jpg", title: "Projeto 12 — Apoio Operacional Para Equipas", problem: "Tempo gasto em tarefas manuais de recolha de dados em escritórios e serviços.", solution: "Formulários estruturados que centralizam pedidos para decisão humana." },
-  { id: 13, cat: "formandos", img: "./images/projetos/projeto-13.jpg", title: "Projeto 13 — Aplicação em Contexto Real", problem: "Exercícios genéricos que não refletem situações reais de negócios ou clientes.", solution: "Construção orientada a cenários reais com responsabilidade e clareza." }
+  { id: 13, cat: "formandos", img: "./images/projetos/projeto-13.jpg", title: "Projeto 13 — Aplicação em Contexto Real", problem: "Exercícios genéricos que não refletem situações reais de negócios ou clientes.", solution: "Construção orientada a cenários reais com responsabilidade e clareza." },
+  { id: 14, cat: "automacao", img: "./images/projetos/projeto-1.jpg", title: "Projeto 14 — Atendimento & Marcações 24 Horas", problem: "Pedidos de informação e marcações ficam parados fora de horas ou sobrecarregam a equipa.", solution: "Fluxo contínuo de acolhimento e agendamento estruturado com encaminhamento claro." },
+  { id: 15, cat: "automacao", img: "./images/projetos/projeto-2.jpg", title: "Projeto 15 — Orçamento em Segundos (Devis Express)", problem: "Demora na preparação de orçamentos manuais faz perder clientes com intenção imediata.", solution: "Recolha rápida dos dados essenciais para gerar proposta/orçamento com rapidez e revisão." },
+  { id: 16, cat: "sites", img: "./images/projetos/projeto-4.jpg", title: "Projeto 16 — Contratos & App de Prestação de Serviços", problem: "Formalizar acordos e condições de serviço demora ou gera falta de clareza entre partes.", solution: "Estrutura/aplicação orientada para preparar e organizar contratos de prestação de serviços." },
+  { id: 17, cat: "automacao", img: "./images/projetos/projeto-12.jpg", title: "Projeto 17 — Controlo Digital de Trabalhadores & Equipa", problem: "Dificuldade em acompanhar presenças, tarefas ou turnos de equipa de forma simples.", solution: "Registo digital estruturado para acompanhamento operacional da equipa no dia a dia." }
 ];
+
+
+const PROBLEM_OPTIONS = {
+  pt: [
+    { value: "geral_base", label: "Aprender a base / alinhar primeiro" },
+    { value: "atendimento_24h", label: "Atendimento e marcações 24 horas" },
+    { value: "orcamento_segundos", label: "Orçamento em segundos (Devis Express)" },
+    { value: "contratos_servicos", label: "Contratos de prestação de serviços / App" },
+    { value: "controlo_trabalhadores", label: "Controlo digital de trabalhadores / equipa" }
+  ],
+  fr: [
+    { value: "geral_base", label: "Apprendre les bases / cadrer d'abord" },
+    { value: "atendimento_24h", label: "Accueil et rendez-vous 24h/24" },
+    { value: "orcamento_segundos", label: "Devis en quelques secondes (Devis Express)" },
+    { value: "contratos_servicos", label: "Contrats de prestation / App contrats" },
+    { value: "controlo_trabalhadores", label: "Suivi digital des employés / équipe" }
+  ],
+  en: [
+    { value: "geral_base", label: "Learn the basics / align first" },
+    { value: "atendimento_24h", label: "24/7 support and bookings" },
+    { value: "orcamento_segundos", label: "Quotes in seconds (Express Quote)" },
+    { value: "contratos_servicos", label: "Service contracts / Contract app" },
+    { value: "controlo_trabalhadores", label: "Digital worker & team tracking" }
+  ],
+  cv: [
+    { value: "geral_base", label: "Prende bazi / linia primeru" },
+    { value: "atendimento_24h", label: "Atendimentu i markason 24 óra" },
+    { value: "orcamento_segundos", label: "Orsamentu na sigundu (Devis Express)" },
+    { value: "contratos_servicos", label: "Kontratu di sirvisu / App di kontratu" },
+    { value: "controlo_trabalhadores", label: "Kontrolu dijitál di trabadjador / ekipa" }
+  ]
+};
 
 const COPY = {
   pt: {
@@ -126,6 +162,7 @@ const COPY = {
     lblPerfil: "Objetivo / Perfil",
     lblModalidade: "Modalidade",
     lblHorario: "Faixa horária preferida",
+    lblProblemaPrioritario: "Problema prioritário / foco",
     lblObjetivo: "Qual é o teu setor e o que queres aprender, organizar ou resolver? *",
     lblRgpdCheck: "Aceito a política de dados (RGPD) e o tratamento deste contacto para resposta sobre formação, sessão ou orçamento. *",
     btnSubmit: "Quero alinhar o meu plano",
@@ -287,6 +324,7 @@ const COPY = {
     lblPerfil: "Objectif / Profil",
     lblModalidade: "Modalité",
     lblHorario: "Créneau préféré",
+    lblProblemaPrioritario: "Problème prioritaire / focus",
     lblObjetivo: "Quel est votre secteur et que souhaitez-vous apprendre ou résoudre ? *",
     lblRgpdCheck: "J'accepte la politique RGPD et le traitement de ma demande. *",
     btnSubmit: "Je veux aligner mon plan",
@@ -447,6 +485,7 @@ const COPY = {
     lblPerfil: "Goal / Profile",
     lblModalidade: "Format",
     lblHorario: "Preferred schedule",
+    lblProblemaPrioritario: "Priority problem / focus",
     lblObjetivo: "What is your sector and what do you want to learn or solve? *",
     lblRgpdCheck: "I accept the GDPR policy and processing of my request. *",
     btnSubmit: "Align my plan",
@@ -607,6 +646,7 @@ const COPY = {
     lblPerfil: "Objetivu / Perfil",
     lblModalidade: "Modalidadi",
     lblHorario: "Oráriu preferidu",
+    lblProblemaPrioritario: "Prublema prinsipál / foku",
     lblObjetivo: "Kual é bu setor i kuzê ki bu krê prende o rizolve? *",
     lblRgpdCheck: "N ta aseita polítika di dadus (RGPD). *",
     btnSubmit: "N krê linia nha planu",
@@ -969,6 +1009,8 @@ function applyLanguage(lang) {
   setText("lblPerfil", t.lblPerfil);
   setText("lblModalidade", t.lblModalidade);
   setText("lblHorario", t.lblHorario);
+  setText("lblProblemaPrioritario", t.lblProblemaPrioritario);
+  fillSelect("problemaPrioritario", PROBLEM_OPTIONS[lang] || PROBLEM_OPTIONS.pt);
   setText("lblObjetivo", t.lblObjetivo);
   setText("lblRgpdCheck", t.lblRgpdCheck);
   setText("btnSubmit", t.btnSubmit);
@@ -1108,6 +1150,7 @@ document.getElementById("academyForm").addEventListener("submit", async (e) => {
         perfil: document.getElementById("perfil").value,
         modalidade: document.getElementById("modalidade").value,
         faixa_horaria: document.getElementById("faixaHoraria").value,
+        problema_prioritario: document.getElementById("problemaPrioritario")?.value || "geral_base",
         objetivo,
         rgpd_consent: rgpd,
         origem: "academy_landing_v1",
