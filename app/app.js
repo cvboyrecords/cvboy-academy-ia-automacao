@@ -19,11 +19,11 @@ const CONFIG = {
 // Preenche aqui apenas avaliações reais aprovadas após revisão humana (nunca inventadas).
 const APPROVED_REVIEWS = [];
 
-// Projetos & Formandos (imagens .jpg em ../public/images/projetos/) — edita cada item conforme o projeto real.
+// Projetos & Formandos (imagens .jpg em ./images/projetos/) — edita cada item conforme o projeto real.
 const ACADEMY_PROJECTS = [
   {
     id: "p1",
-    image: "../public/images/projetos/projeto-1.jpg",
+    image: "./images/projetos/projeto-1.jpg",
     category: "sites",
     title: { pt: "Projeto 01 — Presença Web Estruturada", fr: "Projet 01 — Présence Web Structurée", en: "Project 01 — Structured Web Presence", cv: "Prujetu 01 — Prezensa Web Organizadu" },
     problem: { pt: "Atendimento sem ponto central e perda de contactos por falta de informação clara.", fr: "Contact dispersé et demandes perdues faute d'information structurée.", en: "Scattered inquiries and lost leads due to missing structured info.", cv: "Kontaktu spadadu i pididu ta perdi pamodi ka ten informason klaru." },
@@ -31,7 +31,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p2",
-    image: "../public/images/projetos/projeto-2.jpg",
+    image: "./images/projetos/projeto-2.jpg",
     category: "automacao",
     title: { pt: "Projeto 02 — Triagem e Fluxo Operacional", fr: "Projet 02 — Tri et Flux Opérationnel", en: "Project 02 — Triage & Workflow Structure", cv: "Prujetu 02 — Triagen i Fluxu di Trabdju" },
     problem: { pt: "Pedidos repetitivos respondidos manualmente sem registo organizado.", fr: "Demandes répétitives traitées manuellement sans suivi structuré.", en: "Repetitive requests handled manually without organized tracking.", cv: "Pididu ki ta ripiti respondidu na mon sem organizason." },
@@ -39,7 +39,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p3",
-    image: "../public/images/projetos/projeto-3.jpg",
+    image: "./images/projetos/projeto-3.jpg",
     category: "formandos",
     title: { pt: "Projeto 03 — Prática Guiada de Formandos", fr: "Projet 03 — Pratique Guidée des Apprenants", en: "Project 03 — Guided Learner Practice", cv: "Prujetu 03 — Prátika Giadu di Alunus" },
     problem: { pt: "Dificuldade em passar da teoria solta para uma entrega funcional real.", fr: "Difficulté à passer de la théorie isolée à une réalisation concrète.", en: "Gap between isolated theory and building a working setup.", cv: "Difikuldadi di passa di teoria pa faze un kuza ki ta funsiona." },
@@ -47,7 +47,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p4",
-    image: "../public/images/projetos/projeto-4.jpg",
+    image: "./images/projetos/projeto-4.jpg",
     category: "sites",
     title: { pt: "Projeto 04 — Apresentação de Serviços", fr: "Projet 04 — Présentation de Services", en: "Project 04 — Service Showcase", cv: "Prujetu 04 — Aprizentason di Sirviçu" },
     problem: { pt: "Serviços difíceis de explicar por mensagem curta a novos interessados.", fr: "Offre difficile à expliquer par message court aux prospects.", en: "Services hard to explain in short messages to new prospects.", cv: "Sirviçu difísil di splika na mensagen kurto pa kliente novu." },
@@ -55,7 +55,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p5",
-    image: "../public/images/projetos/projeto-5.jpg",
+    image: "./images/projetos/projeto-5.jpg",
     category: "formandos",
     title: { pt: "Projeto 05 — Construção de Portfólio Prático", fr: "Projet 05 — Création de Portfolio Pratique", en: "Project 05 — Practical Portfolio Build", cv: "Prujetu 05 — Monta Portfóliu Prátiku" },
     problem: { pt: "Falta de exemplos concretos para apresentar competências a clientes ou equipas.", fr: "Absence d'exemples concrets pour présenter son savoir-faire.", en: "Lack of concrete examples to show practical capability.", cv: "Falta di izemplu klaru pa mostra kuzê ki sabe faze na prátika." },
@@ -63,7 +63,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p6",
-    image: "../public/images/projetos/projeto-6.jpg",
+    image: "./images/projetos/projeto-6.jpg",
     category: "automacao",
     title: { pt: "Projeto 06 — Organização de Pedidos e Agenda", fr: "Projet 06 — Organisation des Demandes & Agenda", en: "Project 06 — Request & Booking Flow", cv: "Prujetu 06 — Organiza Pididu i Agenda" },
     problem: { pt: "Troca excessiva de mensagens apenas para marcar uma conversa ou validar dados.", fr: "Trop d'allers-retours uniquement pour cadrer un échange ou collecter l'essentiel.", en: "Too much back-and-forth just to frame a call or gather basics.", cv: "Txeu mensagen sô pa marka konbersa ôu pega dadu báziku." },
@@ -71,7 +71,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p7",
-    image: "../public/images/projetos/projeto-7.jpg",
+    image: "./images/projetos/projeto-7.jpg",
     category: "formandos",
     title: { pt: "Projeto 07 — Acompanhamento por Etapas", fr: "Projet 07 — Accompagnement par Étapes", en: "Project 07 — Step-by-Step Guidance", cv: "Prujetu 07 — Akompanhamentu pa Etapas" },
     problem: { pt: "Sobrecarga inicial ao tentar aprender várias ferramentas ao mesmo tempo.", fr: "Surcharge au démarrage en voulant tout faire en même temps.", en: "Early overwhelm when trying to learn everything at once.", cv: "Fika konfuzu na kumeça pamodi krê faze tudu na mésmu ténpu." },
@@ -79,7 +79,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p8",
-    image: "../public/images/projetos/projeto-8.jpg",
+    image: "./images/projetos/projeto-8.jpg",
     category: "sites",
     title: { pt: "Projeto 08 — Comunicação Multilingue", fr: "Projet 08 — Communication Multilingue", en: "Project 08 — Multilingual Experience", cv: "Prujetu 08 — Komunikason na Vários Língua" },
     problem: { pt: "Barreiras de idioma com clientes ou formandos em diferentes países.", fr: "Freins de langue avec des interlocuteurs de différents horizons.", en: "Language friction across audiences and regions.", cv: "Difikuldadi di língua ku jenti di diferenti lugar." },
@@ -87,7 +87,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p9",
-    image: "../public/images/projetos/projeto-9.jpg",
+    image: "./images/projetos/projeto-9.jpg",
     category: "automacao",
     title: { pt: "Projeto 09 — Padronização de Respostas", fr: "Projet 09 — Standardisation des Processus", en: "Project 09 — Process Standardization", cv: "Prujetu 09 — Padroniza Próssessu" },
     problem: { pt: "Cada pedido era tratado de forma diferente, gerando falhas ou atrasos.", fr: "Traitement irrégulier des demandes entraînant oublis ou délais.", en: "Inconsistent handling of requests leading to delays or missed steps.", cv: "Kada pididu ta tratadu diferenti i ta kria atrasu ôu falhas." },
@@ -95,7 +95,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p10",
-    image: "../public/images/projetos/projeto-10.jpg",
+    image: "./images/projetos/projeto-10.jpg",
     category: "formandos",
     title: { pt: "Projeto 10 — Mentoria e Resolução de Bloqueios", fr: "Projet 10 — Résolution de Blocages", en: "Project 10 — Unblocking & Mentoring", cv: "Prujetu 10 — Rezolve Blokeiu na Prátika" },
     problem: { pt: "Pequenos erros técnicos ou de estrutura travam o avanço durante horas.", fr: "Petits blocages techniques ou de structure qui ralentissent la progression.", en: "Small technical or structural snags slowing down progress.", cv: "Pikinoti blokeiu tékniku ki ta trava avansu pa txeu óra." },
@@ -103,7 +103,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p11",
-    image: "../public/images/projetos/projeto-11.jpg",
+    image: "./images/projetos/projeto-11.jpg",
     category: "sites",
     title: { pt: "Projeto 11 — Estrutura de Captação e Contacto", fr: "Projet 11 — Structure de Contact & Cadrage", en: "Project 11 — Inquiry & Scoping Flow", cv: "Prujetu 11 — Strutura di Kontaktu i Pididu" },
     problem: { pt: "Visitantes interessados não sabem que passo seguinte tomar.", fr: "Visiteurs intéressés sans repère clair sur la prochaine étape.", en: "Interested visitors unsure what step to take next.", cv: "Jenti ki ta intersa ka sabi kal ki é prósimu passu." },
@@ -111,7 +111,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p12",
-    image: "../public/images/projetos/projeto-12.jpg",
+    image: "./images/projetos/projeto-12.jpg",
     category: "automacao",
     title: { pt: "Projeto 12 — Apoio Operacional Para Equipas", fr: "Projet 12 — Appui Opérationnel", en: "Project 12 — Operational Support Setup", cv: "Prujetu 12 — Apoiu Operasional" },
     problem: { pt: "Tempo gasto em tarefas manuais de rotina que podiam ser mais organizadas.", fr: "Temps consacré à des tâches répétitives pouvant être mieux structurées.", en: "Time spent on routine manual tasks that can be better structured.", cv: "Ténpu gastu na trabadju ki ta ripiti ki pode ser más organizadu." },
@@ -119,7 +119,7 @@ const ACADEMY_PROJECTS = [
   },
   {
     id: "p13",
-    image: "../public/images/projetos/projeto-13.jpg",
+    image: "./images/projetos/projeto-13.jpg",
     category: "formandos",
     title: { pt: "Projeto 13 — Aplicação em Contexto Real", fr: "Projet 13 — Mise en Application Réelle", en: "Project 13 — Real-World Application", cv: "Prujetu 13 — Aplika na Situason Real" },
     problem: { pt: "Exercícios genéricos que não refletem situações reais de negócios ou clientes.", fr: "Exercices déconnectés des besoins concrets d'activité ou de clientèle.", en: "Generic exercises detached from real business or client needs.", cv: "Izersísiu jéneriku ki ka ta mostra situason real di negósiu." },
@@ -185,6 +185,8 @@ const COPY = {
     filterSites: "Sites & Presença",
     filterAuto: "Automação & Fluxos",
     filterLearners: "Formandos & Prática",
+    openMediaBtn: "Ver Vídeos & 13 Projetos",
+    closeMediaBtn: "Fechar Vídeos & Projetos",
     problemLabel: "Problema:",
     solutionLabel: "Solução:",
     askProjectBtn: "Pedir info semelhante",
@@ -317,6 +319,8 @@ const COPY = {
     filterSites: "Sites & Présence",
     filterAuto: "Automatisation & Flux",
     filterLearners: "Apprenants & Pratique",
+    openMediaBtn: "Voir Vidéos & 13 Projets",
+    closeMediaBtn: "Masquer Vidéos & Projets",
     problemLabel: "Problème :",
     solutionLabel: "Solution :",
     askProjectBtn: "Demander un besoin similaire",
@@ -449,6 +453,8 @@ const COPY = {
     filterSites: "Websites & Presence",
     filterAuto: "Automation & Flows",
     filterLearners: "Learners & Practice",
+    openMediaBtn: "Show Videos & 13 Projects",
+    closeMediaBtn: "Hide Videos & 13 Projects",
     problemLabel: "Problem:",
     solutionLabel: "Solution:",
     askProjectBtn: "Request similar setup",
@@ -581,6 +587,8 @@ const COPY = {
     filterSites: "Site & Prezensa",
     filterAuto: "Automason & Fluxu",
     filterLearners: "Alunus & Prátika",
+    openMediaBtn: "Odja Vídiu & 13 Prujetu",
+    closeMediaBtn: "Fexa Vídiu & 13 Prujetu",
     problemLabel: "Prublema:",
     solutionLabel: "Soluson:",
     askProjectBtn: "Pedi info sima ês",
@@ -660,6 +668,7 @@ const COPY = {
 
 let currentLang = "pt";
 let currentFilter = "all";
+let isMediaOpen = false;
 let selectedStars = 5;
 let isSubmittingLead = false;
 let isSubmittingReview = false;
@@ -759,7 +768,20 @@ function openLightbox(proj, lang) {
   lb.classList.remove("hidden");
 }
 
+function syncMediaVisibility(lang) {
+  const t = COPY[lang];
+  const box = document.getElementById("mediaCollapsible");
+  const filters = document.getElementById("projectFilters");
+  const btn = document.getElementById("toggleMediaBtn");
+  if (!box || !btn || !filters) return;
+  box.classList.toggle("hidden", !isMediaOpen);
+  filters.classList.toggle("hidden", !isMediaOpen);
+  btn.setAttribute("aria-expanded", String(isMediaOpen));
+  btn.textContent = isMediaOpen ? t.closeMediaBtn : t.openMediaBtn;
+}
+
 function renderProjectsSection(lang) {
+  syncMediaVisibility(lang);
   const t = COPY[lang];
   const filterBar = document.getElementById("projectFilters");
   const grid = document.getElementById("projectsGrid");
@@ -1147,3 +1169,7 @@ reviewForm.addEventListener("submit", async (e) => {
 });
 
 applyLanguage("pt");
+document.getElementById("toggleMediaBtn")?.addEventListener("click", () => {
+  isMediaOpen = !isMediaOpen;
+  syncMediaVisibility(currentLang);
+});
