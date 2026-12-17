@@ -932,3 +932,13 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+.yt-center-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.yt-center-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
