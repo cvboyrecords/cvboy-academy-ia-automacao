@@ -37,7 +37,6 @@
 
   <main>
     <section class="hero">
-      <div class="hero-bg" style="background-image: url('./images/bg-academy.jpg');" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div>
           <p class="pill" id="heroPill"></p>
@@ -50,6 +49,7 @@
             <a href="https://agenda-online.cvboyrecords.com/" class="btn btn-secondary" id="ctaSession" target="_blank" rel="noopener noreferrer"></a>
             <a href="#" class="btn btn-whatsapp" id="ctaWhatsapp" target="_blank" rel="noopener noreferrer"></a>
           </div>
+          <p class="micro-trust" id="heroMicroTrust"></p>
         </div>
 
         <aside class="hero-card">
@@ -65,6 +65,17 @@
         <h2 class="section-title" id="tracksTitle"></h2>
         <p class="section-sub" id="tracksSub"></p>
         <div class="cards-3" id="tracksGrid"></div>
+
+        <div class="build-box">
+          <div class="build-col">
+            <h3 id="buildTitle"></h3>
+            <ul class="check-list compact-list" id="buildList"></ul>
+          </div>
+          <div class="build-col objections-col">
+            <h3 id="noNeedTitle"></h3>
+            <ul class="clean-list" id="noNeedList"></ul>
+          </div>
+        </div>
 
         <div class="fit-grid">
           <article class="fit-card fit-yes">
@@ -101,42 +112,45 @@
         </div>
 
         <div id="mediaCollapsible" class="hidden">
-        <div class="videos-grid">
-          <article class="video-card">
-            <video src="./videos/academy-reel.mp4" controls playsinline preload="metadata"></video>
-            <div class="video-meta">
-              <h3 id="video1Title"></h3>
-              <p id="video1Desc"></p>
-            </div>
-          </article>
-          <article class="video-card">
-            <video src="./videos/academy-reel1.mp4" controls playsinline preload="metadata"></video>
-            <div class="video-meta">
-              <h3 id="video2Title"></h3>
-              <p id="video2Desc"></p>
-            </div>
-          </article>
-        </div>
+          <div class="videos-grid">
+            <article class="video-card">
+              <video src="./videos/academy-reel.mp4" controls playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <h3 id="video1Title"></h3>
+                <p id="video1Desc"></p>
+              </div>
+            </article>
+            <article class="video-card">
+              <video src="./videos/academy-reel1.mp4" controls playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <h3 id="video2Title"></h3>
+                <p id="video2Desc"></p>
+              </div>
+            </article>
+          </div>
 
-        <div class="cards-3 projects-grid" id="projectsGrid"></div>
+          <div class="cards-3 projects-grid" id="projectsGrid"></div>
         </div>
       </div>
     </section>
 
     <section class="section section-alt" id="youtube-destaque">
       <div class="container yt-center-box">
-        <a
-          href="https://www.youtube.com/@cvboyrecords01"
-          class="btn btn-youtube"
-          id="ytCta"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-          </svg>
-          <span id="ytCtaLabel"></span>
-        </a>
+        <div class="yt-cta-wrap">
+          <p class="yt-cta-hook" id="ytHook"></p>
+          <a
+            href="https://www.youtube.com/@cvboyrecords01"
+            class="btn btn-youtube"
+            id="ytCta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+            </svg>
+            <span id="ytCtaLabel"></span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -145,6 +159,14 @@
         <div>
           <h2 class="section-title" id="formTitle"></h2>
           <p class="section-sub" id="formSub"></p>
+
+          <div class="urgency-pill" id="urgencyPill"></div>
+
+          <div class="steps-box">
+            <h3 id="stepsTitle"></h3>
+            <ol class="steps-list" id="stepsList"></ol>
+          </div>
+
           <div class="rgpd-box">
             <h3 id="rgpdTitle"></h3>
             <p id="rgpdText"></p>
@@ -152,6 +174,15 @@
         </div>
 
         <form id="academyForm" class="lead-form" novalidate>
+          <div class="quick-pick-block">
+            <span class="field-label-span" id="quickPickTitle"></span>
+            <div class="quick-pick-row">
+              <button type="button" class="quick-pick-btn" data-preset="extra" id="presetExtra"></button>
+              <button type="button" class="quick-pick-btn" data-preset="business" id="presetBusiness"></button>
+              <button type="button" class="quick-pick-btn" data-preset="done" id="presetDone"></button>
+            </div>
+          </div>
+
           <div class="field">
             <label for="nome" id="lblNome"></label>
             <input type="text" id="nome" name="nome" required />
