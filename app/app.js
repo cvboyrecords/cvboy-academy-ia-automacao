@@ -8,6 +8,7 @@ function withUtm(baseUrl) {
 const CONFIG = {
   whatsappNumber: "33751370352",
   academyPublicUrl: "https://academy.cvboyrecords.com/",
+  youtubeUrl: "https://www.youtube.com/@cvboyrecords01",
   sessionBookingUrl: withUtm("https://agenda-online.cvboyrecords.com/"),
   agencyUrl: withUtm("https://digitalizagencia.cvboyrecords.com/"),
   mainSiteUrl: withUtm("https://www.cvboyrecords.com/"),
@@ -18,19 +19,134 @@ const CONFIG = {
 // Preenche aqui apenas avaliações reais aprovadas após revisão humana (nunca inventadas).
 const APPROVED_REVIEWS = [];
 
+// Projetos & Formandos (imagens .jpg em ./images/projetos/) — edita cada item conforme o projeto real.
+const ACADEMY_PROJECTS = [
+  {
+    id: "p1",
+    image: "./images/projetos/projeto-1.jpg",
+    category: "sites",
+    title: { pt: "Projeto 01 — Presença Web Estruturada", fr: "Projet 01 — Présence Web Structurée", en: "Project 01 — Structured Web Presence", cv: "Prujetu 01 — Prezensa Web Organizadu" },
+    problem: { pt: "Atendimento sem ponto central e perda de contactos por falta de informação clara.", fr: "Contact dispersé et demandes perdues faute d'information structurée.", en: "Scattered inquiries and lost leads due to missing structured info.", cv: "Kontaktu spadadu i pididu ta perdi pamodi ka ten informason klaru." },
+    solution: { pt: "Estrutura web clara com orientação direta para pedido, sessão ou conversa.", fr: "Structure web claire orientant vers la demande, la session ou l'échange.", en: "Clear web structure guiding visitors to inquiry, session, or chat.", cv: "Strutura web klaru ki ta guia pa pididu, sesson ôu konbersa." }
+  },
+  {
+    id: "p2",
+    image: "./images/projetos/projeto-2.jpg",
+    category: "automacao",
+    title: { pt: "Projeto 02 — Triagem e Fluxo Operacional", fr: "Projet 02 — Tri et Flux Opérationnel", en: "Project 02 — Triage & Workflow Structure", cv: "Prujetu 02 — Triagen i Fluxu di Trabdju" },
+    problem: { pt: "Pedidos repetitivos respondidos manualmente sem registo organizado.", fr: "Demandes répétitives traitées manuellement sans suivi structuré.", en: "Repetitive requests handled manually without organized tracking.", cv: "Pididu ki ta ripiti respondidu na mon sem organizason." },
+    solution: { pt: "Fluxo de recolha e encaminhamento organizado com revisão humana.", fr: "Parcours de collecte et d'orientation structuré avec revue humaine.", en: "Structured intake and routing flow with human review.", cv: "Fluxu di pega i direçona pididu ku revizon umanu." }
+  },
+  {
+    id: "p3",
+    image: "./images/projetos/projeto-3.jpg",
+    category: "formandos",
+    title: { pt: "Projeto 03 — Prática Guiada de Formandos", fr: "Projet 03 — Pratique Guidée des Apprenants", en: "Project 03 — Guided Learner Practice", cv: "Prujetu 03 — Prátika Giadu di Alunus" },
+    problem: { pt: "Dificuldade em passar da teoria solta para uma entrega funcional real.", fr: "Difficulté à passer de la théorie isolée à une réalisation concrète.", en: "Gap between isolated theory and building a working setup.", cv: "Difikuldadi di passa di teoria pa faze un kuza ki ta funsiona." },
+    solution: { pt: "Etapas práticas acompanhadas com foco em estrutura útil e revisão.", fr: "Étapes pratiques accompagnées axées sur l'utilité et la relecture.", en: "Step-by-step practical sessions focused on usefulness and review.", cv: "Etapas prátiku akompanhadu ku foku na kuzas útil i revizon." }
+  },
+  {
+    id: "p4",
+    image: "./images/projetos/projeto-4.jpg",
+    category: "sites",
+    title: { pt: "Projeto 04 — Apresentação de Serviços", fr: "Projet 04 — Présentation de Services", en: "Project 04 — Service Showcase", cv: "Prujetu 04 — Aprizentason di Sirviçu" },
+    problem: { pt: "Serviços difíceis de explicar por mensagem curta a novos interessados.", fr: "Offre difficile à expliquer par message court aux prospects.", en: "Services hard to explain in short messages to new prospects.", cv: "Sirviçu difísil di splika na mensagen kurto pa kliente novu." },
+    solution: { pt: "Página organizada por percursos e objetivos para acelerar o alinhamento.", fr: "Page structurée par parcours et objectifs pour clarifier l'échange.", en: "Page structured by tracks and goals to clarify next steps.", cv: "Pájina organizadu pa kaminhu i objetivu pa dexá tudu klaru." }
+  },
+  {
+    id: "p5",
+    image: "./images/projetos/projeto-5.jpg",
+    category: "formandos",
+    title: { pt: "Projeto 05 — Construção de Portfólio Prático", fr: "Projet 05 — Création de Portfolio Pratique", en: "Project 05 — Practical Portfolio Build", cv: "Prujetu 05 — Monta Portfóliu Prátiku" },
+    problem: { pt: "Falta de exemplos concretos para apresentar competências a clientes ou equipas.", fr: "Absence d'exemples concrets pour présenter son savoir-faire.", en: "Lack of concrete examples to show practical capability.", cv: "Falta di izemplu klaru pa mostra kuzê ki sabe faze na prátika." },
+    solution: { pt: "Montagem de casos práticos e documentação simples do que foi construído.", fr: "Création de cas concrets et structuration claire des réalisations.", en: "Building concrete examples and clear project summaries.", cv: "Monta izemplu prátiku i organiza kuzê ki foi fazedu." }
+  },
+  {
+    id: "p6",
+    image: "./images/projetos/projeto-6.jpg",
+    category: "automacao",
+    title: { pt: "Projeto 06 — Organização de Pedidos e Agenda", fr: "Projet 06 — Organisation des Demandes & Agenda", en: "Project 06 — Request & Booking Flow", cv: "Prujetu 06 — Organiza Pididu i Agenda" },
+    problem: { pt: "Troca excessiva de mensagens apenas para marcar uma conversa ou validar dados.", fr: "Trop d'allers-retours uniquement pour cadrer un échange ou collecter l'essentiel.", en: "Too much back-and-forth just to frame a call or gather basics.", cv: "Txeu mensagen sô pa marka konbersa ôu pega dadu báziku." },
+    solution: { pt: "Formulário direto ligado ao fluxo de acompanhamento e marcação.", fr: "Formulaire ciblé relié au suivi et à la prise de session.", en: "Focused form connected to follow-up and session booking.", cv: "Formuláriu dirétu ligadu pa akompanhamentu i markason." }
+  },
+  {
+    id: "p7",
+    image: "./images/projetos/projeto-7.jpg",
+    category: "formandos",
+    title: { pt: "Projeto 07 — Acompanhamento por Etapas", fr: "Projet 07 — Accompagnement par Étapes", en: "Project 07 — Step-by-Step Guidance", cv: "Prujetu 07 — Akompanhamentu pa Etapas" },
+    problem: { pt: "Sobrecarga inicial ao tentar aprender várias ferramentas ao mesmo tempo.", fr: "Surcharge au démarrage en voulant tout faire en même temps.", en: "Early overwhelm when trying to learn everything at once.", cv: "Fika konfuzu na kumeça pamodi krê faze tudu na mésmu ténpu." },
+    solution: { pt: "Roteiro progressivo do simples ao funcional com validação humana.", fr: "Progression graduée du simple au fonctionnel avec validation humaine.", en: "Gradual progression from simple to functional with human check.", cv: "Avansa devagar di kel simples pa kel ki ta funsiona ku revizon." }
+  },
+  {
+    id: "p8",
+    image: "./images/projetos/projeto-8.jpg",
+    category: "sites",
+    title: { pt: "Projeto 08 — Comunicação Multilingue", fr: "Projet 08 — Communication Multilingue", en: "Project 08 — Multilingual Experience", cv: "Prujetu 08 — Komunikason na Vários Língua" },
+    problem: { pt: "Barreiras de idioma com clientes ou formandos em diferentes países.", fr: "Freins de langue avec des interlocuteurs de différents horizons.", en: "Language friction across audiences and regions.", cv: "Difikuldadi di língua ku jenti di diferenti lugar." },
+    solution: { pt: "Interface adaptada a vários idiomas mantendo a mesma estrutura e clareza.", fr: "Interface multilingue conservant la même clarté de structure.", en: "Multilingual interface preserving consistent structure and clarity.", cv: "Pájina na vários língua sem perde organizason i klaréza." }
+  },
+  {
+    id: "p9",
+    image: "./images/projetos/projeto-9.jpg",
+    category: "automacao",
+    title: { pt: "Projeto 09 — Padronização de Respostas", fr: "Projet 09 — Standardisation des Processus", en: "Project 09 — Process Standardization", cv: "Prujetu 09 — Padroniza Próssessu" },
+    problem: { pt: "Cada pedido era tratado de forma diferente, gerando falhas ou atrasos.", fr: "Traitement irrégulier des demandes entraînant oublis ou délais.", en: "Inconsistent handling of requests leading to delays or missed steps.", cv: "Kada pididu ta tratadu diferenti i ta kria atrasu ôu falhas." },
+    solution: { pt: "Campos essenciais definidos e fluxo padronizado antes da execução.", fr: "Champs essentiels cadrés et circuit standardisé avant exécution.", en: "Essential fields defined and standardized flow before execution.", cv: "Dadu esensial definidu i fluxu organizadu antis di faze." }
+  },
+  {
+    id: "p10",
+    image: "./images/projetos/projeto-10.jpg",
+    category: "formandos",
+    title: { pt: "Projeto 10 — Mentoria e Resolução de Bloqueios", fr: "Projet 10 — Résolution de Blocages", en: "Project 10 — Unblocking & Mentoring", cv: "Prujetu 10 — Rezolve Blokeiu na Prátika" },
+    problem: { pt: "Pequenos erros técnicos ou de estrutura travam o avanço durante horas.", fr: "Petits blocages techniques ou de structure qui ralentissent la progression.", en: "Small technical or structural snags slowing down progress.", cv: "Pikinoti blokeiu tékniku ki ta trava avansu pa txeu óra." },
+    solution: { pt: "Diagnóstico direto do ponto de bloqueio e correção guiada.", fr: "Diagnostic ciblé du blocage et correction guidée.", en: "Focused bottleneck diagnosis and guided fix.", cv: "Odja undi ki sta blokeadu i koriji ku orientason." }
+  },
+  {
+    id: "p11",
+    image: "./images/projetos/projeto-11.jpg",
+    category: "sites",
+    title: { pt: "Projeto 11 — Estrutura de Captação e Contacto", fr: "Projet 11 — Structure de Contact & Cadrage", en: "Project 11 — Inquiry & Scoping Flow", cv: "Prujetu 11 — Strutura di Kontaktu i Pididu" },
+    problem: { pt: "Visitantes interessados não sabem que passo seguinte tomar.", fr: "Visiteurs intéressés sans repère clair sur la prochaine étape.", en: "Interested visitors unsure what step to take next.", cv: "Jenti ki ta intersa ka sabi kal ki é prósimu passu." },
+    solution: { pt: "Chamadas claras para formulário, agenda online ou conversa direta.", fr: "Appels à l'action clairs vers formulaire, agenda ou échange direct.", en: "Clear paths to form, online booking, or direct chat.", cv: "Kaminhu klaru pa formuláriu, agenda online ôu konbersa." }
+  },
+  {
+    id: "p12",
+    image: "./images/projetos/projeto-12.jpg",
+    category: "automacao",
+    title: { pt: "Projeto 12 — Apoio Operacional Para Equipas", fr: "Projet 12 — Appui Opérationnel", en: "Project 12 — Operational Support Setup", cv: "Prujetu 12 — Apoiu Operasional" },
+    problem: { pt: "Tempo gasto em tarefas manuais de rotina que podiam ser mais organizadas.", fr: "Temps consacré à des tâches répétitives pouvant être mieux structurées.", en: "Time spent on routine manual tasks that can be better structured.", cv: "Ténpu gastu na trabadju ki ta ripiti ki pode ser más organizadu." },
+    solution: { pt: "Base organizada para triagem, registo e acompanhamento com revisão.", fr: "Base structurée pour le tri, l'enregistrement et le suivi avec revue.", en: "Structured base for triage, logging, and follow-up with review.", cv: "Bazi organizadu pa triagen, gravason i akompanhamentu." }
+  },
+  {
+    id: "p13",
+    image: "./images/projetos/projeto-13.jpg",
+    category: "formandos",
+    title: { pt: "Projeto 13 — Aplicação em Contexto Real", fr: "Projet 13 — Mise en Application Réelle", en: "Project 13 — Real-World Application", cv: "Prujetu 13 — Aplika na Situason Real" },
+    problem: { pt: "Exercícios genéricos que não refletem situações reais de negócios ou clientes.", fr: "Exercices déconnectés des besoins concrets d'activité ou de clientèle.", en: "Generic exercises detached from real business or client needs.", cv: "Izersísiu jéneriku ki ka ta mostra situason real di negósiu." },
+    solution: { pt: "Construção orientada a cenários reais com responsabilidade e clareza.", fr: "Réalisation orientée vers des cas concrets avec méthode et clarté.", en: "Building around realistic scenarios with method and clarity.", cv: "Faze prujetu ku bazi na situason real ku klaréza." }
+  }
+];
+
 const COPY = {
   pt: {
-    heroPill: "Formação prática • Todos os setores • Sites, Sistemas, IA & n8n • Online e Presencial",
-    heroTitle: "Aprende a criar sites, sistemas e automações — ou usa a tecnologia para organizar e escalar qualquer negócio.",
-    heroLead: "Para quem quer renda extra ou novas competências para clientes, para escritórios, lojas e negócios de qualquer setor (advogados, contabilistas, clínicas, serviços, comércio) e para quem prefere encomendar pronto.",
+    brandSub: "Formação & Soluções Digitais",
+    navTracks: "Percursos",
+    navProjects: "Projetos",
+    navEnroll: "Inscrição",
+    navReviews: "Avaliações",
+    navFaq: "FAQ",
+    heroPill: "Formação prática • Todos os setores • Criação de Sites & Automação • Online e Presencial",
+    heroTitle: "CVBoy Academy — Formação em Criação de Sites & Automação de Empresas",
+    heroLead: "Para quem quer desenvolver competências práticas ou renda extra, para escritórios, lojas e negócios de qualquer setor (advogados, contabilistas, clínicas, serviços, comércio) e para quem prefere encomendar pronto.",
     heroNote: "Primeiro alinhamos o teu objetivo numa conversa ou sessão (sem tabela fixa na página). Começa pelo simples na prática — sem promessa de lucro automático ou emprego garantido.",
     ctaEnroll: "Inscrever / Pedir Info",
     ctaSession: "Agenda Online (Google Meet)",
     ctaWhatsapp: "Falar no WhatsApp",
     footerWaLabel: "WhatsApp",
+    floatingWaText: "WhatsApp",
     copyBtnLabel: "Copiar link",
     copyBtnDone: "Link copiado!",
-    waMessage: "Olá! Vim da CVBoy Academy e gostaria de falar sobre formação, sessão ou projeto para o meu perfil/setor.",
+    waMessage: "Olá! Vim da CVBoy Academy e gostaria de falar sobre formação, sessão ou projeto para o meu setor.",
     quickCardTitle: "Por que começar agora?",
     quickCardList: [
       "4 idiomas: Português, Francês, Inglês e Crioulo Cabo-Verdiano",
@@ -46,12 +162,39 @@ const COPY = {
       { title: "Empresas, Escritórios & Todos os Setores", text: "Aplica sites, triagem de pedidos, marcações e organização operacional em escritórios (advogados, contabilistas), lojas, clínicas ou serviços com revisão humana." },
       { title: "Quero Que Façam Por Mim", text: "Se preferes delegar um site, sistema ou automação para o teu negócio ou escritório, marca sessão e pede orçamento direto." }
     ],
+    fitYesTitle: "Para quem faz sentido",
+    fitYesList: [
+      "Quem quer aprender a montar sites e fluxos práticos com acompanhamento.",
+      "Empresas, escritórios e profissionais que precisam organizar pedidos e processos.",
+      "Quem prefere encomendar uma solução estruturada com revisão humana."
+    ],
+    fitNoTitle: "Para quem não é indicado",
+    fitNoList: [
+      "Quem procura promessas de lucro automático ou emprego garantido.",
+      "Quem não quer praticar nem alinhar o objetivo real do projeto."
+    ],
     formatsTitle: "Formatos, etapas e horários feitos para a tua rotina",
     formatsSub: "Avança por etapas práticas — entender a base, montar algo útil e ajustar com acompanhamento.",
     formats: [
       { title: "Online + Presencial por Etapas", text: "Começa pelo simples online ou em sessão presencial, com foco em aplicação real e revisão humana." },
       { title: "Todas as faixas horárias", text: "Opções de manhã, tarde, noite / pós-laboral e fim de semana conforme disponibilidade." }
     ],
+    projectsTitle: "Projetos, Formandos & Problemas Resolvidos",
+    projectsSub: "Explora os vídeos e os 13 projetos/atividades com foco no problema real e na solução estruturada.",
+    filterAll: "Todos",
+    filterSites: "Sites & Presença",
+    filterAuto: "Automação & Fluxos",
+    filterLearners: "Formandos & Prática",
+    problemLabel: "Problema:",
+    solutionLabel: "Solução:",
+    askProjectBtn: "Pedir info semelhante",
+    video1Title: "Apresentação & Bastidores da Academia",
+    video1Desc: "Visão geral da abordagem prática, organização e acompanhamento.",
+    video2Title: "Demonstração Prática & Estrutura Digital",
+    video2Desc: "Como estruturar soluções e fluxos úteis para negócios e projetos.",
+    ytTitle: "Acompanha o canal no YouTube (@cvboyrecords01)",
+    ytDesc: "Inscreve-te para seguir conteúdos práticos, demonstrações e produtos digitais publicados no canal oficial.",
+    ytCta: "Inscrever no YouTube",
     formTitle: "Inscrição, Sessão ou Orçamento",
     formSub: "Preenche os dados essenciais. A tua inscrição é registada para acompanhamento com revisão humana.",
     rgpdTitle: "Política de Dados & RGPD",
@@ -118,14 +261,21 @@ const COPY = {
     errSend: "Não foi possível enviar agora. Fala pelo botão do WhatsApp ou agenda em https://agenda-online.cvboyrecords.com/."
   },
   fr: {
-    heroPill: "Formation pratique • Tous secteurs • Sites, Systèmes, IA & n8n • En ligne et Présentiel",
-    heroTitle: "Apprenez à créer des sites, systèmes et automatisations — ou utilisez la tech pour organiser et développer n'importe quelle activité.",
+    brandSub: "Formation & Solutions Digitales",
+    navTracks: "Parcours",
+    navProjects: "Projets",
+    navEnroll: "Inscription",
+    navReviews: "Avis",
+    navFaq: "FAQ",
+    heroPill: "Formation pratique • Tous secteurs • Création de Sites & Automatisation • En ligne et Présentiel",
+    heroTitle: "CVBoy Academy — Formation en Création de Sites & Automatisation d'Entreprises",
     heroLead: "Pour celles et ceux qui visent un complément de revenu ou des compétences clients, pour les cabinets, boutiques et entreprises de tous secteurs (avocats, comptables, services, commerce) et pour ceux qui souhaitent déléguer.",
     heroNote: "Échange ou session d'alignement avant toute décision (aucun tarif fixe affiché). Avancez étape par étape — sans promesse de gain automatique ni d'emploi garanti.",
     ctaEnroll: "S'inscrire / Demander des infos",
     ctaSession: "Agenda en ligne (Google Meet)",
     ctaWhatsapp: "Discuter sur WhatsApp",
     footerWaLabel: "WhatsApp",
+    floatingWaText: "WhatsApp",
     copyBtnLabel: "Copier le lien",
     copyBtnDone: "Lien copié !",
     waMessage: "Bonjour ! Je viens de CVBoy Academy et j'aimerais échanger sur une formation, une session ou un projet pour mon secteur.",
@@ -144,12 +294,39 @@ const COPY = {
       { title: "Entreprises, Cabinets & Tous Secteurs", text: "Appliquez sites, tri des demandes, prise de rendez-vous et organisation dans un cabinet (avocats, comptables), boutique ou service avec revue humaine." },
       { title: "Je préfère déléguer", text: "Si vous souhaitez faire réaliser votre site, système ou automatisation, réservez une session et demandez un devis." }
     ],
+    fitYesTitle: "Pertinent si vous cherchez",
+    fitYesList: [
+      "Une pratique guidée pour créer des sites et flux utiles.",
+      "Une meilleure organisation des demandes et opérations dans votre activité.",
+      "Un accompagnement clair avec revue humaine."
+    ],
+    fitNoTitle: "Moins adapté si vous cherchez",
+    fitNoList: [
+      "Des promesses de gain automatique ou d'emploi garanti.",
+      "Une démarche sans pratique ni cadrage de besoin."
+    ],
     formatsTitle: "Formats, étapes et créneaux adaptés à votre rythme",
     formatsSub: "Une progression concrète : comprendre la base, monter un outil utile et ajuster.",
     formats: [
       { title: "En ligne + Présentiel par étapes", text: "Démarrez simplement en ligne ou en présentiel selon disponibilité, avec revue humaine." },
       { title: "Tous créneaux horaires", text: "Matin, après-midi, soir / après le travail et week-end." }
     ],
+    projectsTitle: "Projets, Apprenants & Problèmes Traités",
+    projectsSub: "Découvrez les vidéos et les 13 projets/activités autour du problème réel et de la solution.",
+    filterAll: "Tous",
+    filterSites: "Sites & Présence",
+    filterAuto: "Automatisation & Flux",
+    filterLearners: "Apprenants & Pratique",
+    problemLabel: "Problème :",
+    solutionLabel: "Solution :",
+    askProjectBtn: "Demander un besoin similaire",
+    video1Title: "Présentation & Coulisses de l'Académie",
+    video1Desc: "Aperçu de l'approche pratique, de l'organisation et du suivi.",
+    video2Title: "Démonstration Pratique & Structure Digitale",
+    video2Desc: "Comment structurer des outils et flux utiles pour l'activité.",
+    ytTitle: "Suivez la chaîne YouTube (@cvboyrecords01)",
+    ytDesc: "Abonnez-vous pour suivre les contenus pratiques, démonstrations et produits numériques de la chaîne.",
+    ytCta: "S'abonner sur YouTube",
     formTitle: "Inscription, Session ou Devis",
     formSub: "Renseignez les informations essentielles. Votre demande est enregistrée avec revue humaine.",
     rgpdTitle: "Politique de données & RGPD",
@@ -216,14 +393,21 @@ const COPY = {
     errSend: "Envoi impossible pour le moment. Utilisez le bouton WhatsApp ou réservez sur https://agenda-online.cvboyrecords.com/."
   },
   en: {
-    heroPill: "Hands-on training • All industries • Websites, Systems, AI & n8n • Online & In-Person",
-    heroTitle: "Learn to build websites, systems, and automations — or use tech to organize and grow any business.",
+    brandSub: "Training & Digital Solutions",
+    navTracks: "Tracks",
+    navProjects: "Projects",
+    navEnroll: "Enroll",
+    navReviews: "Reviews",
+    navFaq: "FAQ",
+    heroPill: "Hands-on training • All industries • Website Creation & Automation • Online & In-Person",
+    heroTitle: "CVBoy Academy — Training in Website Creation & Business Automation",
     heroLead: "Built for people seeking extra income or client skills, offices, shops, and businesses across industries (lawyers, accountants, clinics, services, retail), and clients who prefer done-for-you builds.",
     heroNote: "Align your goal on a quick call or session first (no fixed public price table). Start simple in practice — no guaranteed job or automatic profit.",
     ctaEnroll: "Enroll / Request Info",
     ctaSession: "Online Agenda (Google Meet)",
     ctaWhatsapp: "Chat on WhatsApp",
     footerWaLabel: "WhatsApp",
+    floatingWaText: "WhatsApp",
     copyBtnLabel: "Copy link",
     copyBtnDone: "Link copied!",
     waMessage: "Hello! I came from CVBoy Academy and would like to discuss training, a session, or a project for my industry.",
@@ -242,12 +426,39 @@ const COPY = {
       { title: "Businesses, Offices & All Sectors", text: "Apply websites, inquiry triage, scheduling, and workflow structure in law or accounting firms, shops, clinics, or service businesses with human review." },
       { title: "Done-For-You Requests", text: "Prefer us to build the site, system, or automation for your business or office? Book a session and request a quote." }
     ],
+    fitYesTitle: "A strong fit if you want",
+    fitYesList: [
+      "Hands-on guidance to build websites and practical workflows.",
+      "Clearer intake and operational structure for your business or office.",
+      "Structured support with human review."
+    ],
+    fitNoTitle: "Not a fit if you expect",
+    fitNoList: [
+      "Guaranteed profit promises or guaranteed employment.",
+      "Results without practice or defining a clear goal."
+    ],
     formatsTitle: "Formats, steps and schedules built around real life",
     formatsSub: "Practical progression: grasp the basics, build a useful setup, and refine.",
     formats: [
       { title: "Online + In-Person by Steps", text: "Start small online or in person when available, backed by human review." },
       { title: "All time windows", text: "Morning, afternoon, evening / after-work, and weekend options." }
     ],
+    projectsTitle: "Projects, Learners & Problems Addressed",
+    projectsSub: "Explore the videos and 13 projects/activities focused on real problems and practical solutions.",
+    filterAll: "All",
+    filterSites: "Websites & Presence",
+    filterAuto: "Automation & Flows",
+    filterLearners: "Learners & Practice",
+    problemLabel: "Problem:",
+    solutionLabel: "Solution:",
+    askProjectBtn: "Request similar setup",
+    video1Title: "Academy Overview & Behind the Scenes",
+    video1Desc: "Practical approach, workflow structure, and guided support.",
+    video2Title: "Hands-On Walkthrough & Digital Structure",
+    video2Desc: "Structuring useful setups and flows for businesses and projects.",
+    ytTitle: "Follow the YouTube channel (@cvboyrecords01)",
+    ytDesc: "Subscribe for practical walkthroughs, demonstrations, and digital products shared on the official channel.",
+    ytCta: "Subscribe on YouTube",
     formTitle: "Enrollment, Session or Quote Request",
     formSub: "Share the essentials. Submissions are routed for organized follow-up with human review.",
     rgpdTitle: "Data Policy & GDPR",
@@ -314,14 +525,21 @@ const COPY = {
     errSend: "Could not send right now. Use the WhatsApp button or book on https://agenda-online.cvboyrecords.com/."
   },
   cv: {
-    heroPill: "Formaçon prátiku • Tudu sector • Site, Sistema, IA & n8n • Online i Prizencial",
-    heroTitle: "Aprende faze site, sistema i automason — ôu poi teknologia ta organiza i djuda kalker negócio kria.",
+    brandSub: "Formaçon & Soluson Dijital",
+    navTracks: "Kaminhu",
+    navProjects: "Prujetu",
+    navEnroll: "Inskrison",
+    navReviews: "Avaliaçon",
+    navFaq: "FAQ",
+    heroPill: "Formaçon prátiku • Tudu sector • Faze Site & Automason • Online i Prizencial",
+    heroTitle: "CVBoy Academy — Formaçon na Kriason di Site & Automason di Empresa",
     heroLead: "Pa ken ki krê faze extra dinhero ôu ganha sabedoria pa kliente, pa skritóriu, loja i negócio di kalker setor (Advogadu, Contabilista, Clínika, Sirviçu, Comérciu) i pa ken ki krê manda faze prontu.",
     heroNote: "Primeru nu ta konbersa ôu marka sesson pa alinha bu objetivu (ka ten tabela fixu na página). Kumeça na kel simples na prátika — sem promete ganho fácil ôu trabadju garantidu.",
     ctaEnroll: "Inskreve / Pedi Info",
     ctaSession: "Agenda Online (Google Meet)",
     ctaWhatsapp: "Fala na WhatsApp",
     footerWaLabel: "WhatsApp",
+    floatingWaText: "WhatsApp",
     copyBtnLabel: "Kopia link",
     copyBtnDone: "Link kopiadu!",
     waMessage: "Bô! N bén di CVBoy Academy i n krê konberça sobri formaçon, sesson ôu prujetu pa nha sector.",
@@ -340,12 +558,39 @@ const COPY = {
       { title: "Empresas, Skritóriu i Tudu Sector", text: "Aplika site, triagen di pididu, markaçon i organizaçon na skritóriu (advogadu, contabilista), loja, clínika ôu sirviçu ku revizon humanu." },
       { title: "N Krê Pa Nhos Faze", text: "Si bu preferi delega site, sistema ôu automason pa bu negócio ôu skritóriu, marka sesson i pedi orçaméntu dirétu." }
     ],
+    fitYesTitle: "Ta sirbi bon pa ken ki krê",
+    fitYesList: [
+      "Aprende na prátika ku orientason pa faze site i fluxu útil.",
+      "Organiza pididu i trabadju di negósiu ôu skritóriu.",
+      "Akompanhamentu klaru ku revizon umanu."
+    ],
+    fitNoTitle: "Ka ta sirbi pa ken ki ta spéra",
+    fitNoList: [
+      "Promesa di ganho fásil ôu trabadju garantidu.",
+      "Rezultadu sem prátika ôu sem defini objetivu."
+    ],
     formatsTitle: "Formatu, etapas i hora ki ta encaxa ku bu rotina",
     formatsSub: "Avansa pa etapas prátiku — intende bazi, monta kuzas útil i ajusta ku akompanhamentu.",
     formats: [
       { title: "Online + Prizencial pa Etapas", text: "Kumeça na kel simples online ôu na sesson prizençial, ku foku na prátika real i revizon humanu." },
       { title: "Tudu hora di dia", text: "Cidadi/manhã, tardi, noti dipôs di trabadju i fin-di-simana." }
     ],
+    projectsTitle: "Prujetu, Alunus & PruBLEMA Rezolvidu",
+    projectsSub: "Odja kes vídiu i kes 13 prujetu/atividade ku prublema real i soluson prátiku.",
+    filterAll: "Tudu",
+    filterSites: "Site & Prezensa",
+    filterAuto: "Automason & Fluxu",
+    filterLearners: "Alunus & Prátika",
+    problemLabel: "Prublema:",
+    solutionLabel: "Soluson:",
+    askProjectBtn: "Pedi info sima ês",
+    video1Title: "Aprizentason & Bastidoris di Academia",
+    video1Desc: "Odja modi ki nos ta trabadja na prátika i ku organizason.",
+    video2Title: "Demonstason Prátiku & Strutura Dijital",
+    video2Desc: "Modi ki ta monta kuzas i fluxu útil pa negósiu i prujetu.",
+    ytTitle: "Akompanha kanal na YouTube (@cvboyrecords01)",
+    ytDesc: "Inskreve pa odja konteúdu prátiku, demonstrason i produtuz dijitál ki nu ta poi na kanal.",
+    ytCta: "Inskreve na YouTube",
     formTitle: "Inskrison, Sesson ôu Orçaméntu",
     formSub: "Poi kes dadu principal. Bu pididu ta entra pa akompanhamentu ku revizon humanu.",
     rgpdTitle: "Política di Dadu & RGPD",
@@ -414,6 +659,7 @@ const COPY = {
 };
 
 let currentLang = "pt";
+let currentFilter = "all";
 let selectedStars = 5;
 let isSubmittingLead = false;
 let isSubmittingReview = false;
@@ -433,12 +679,15 @@ function populateSelect(selectEl, options) {
   }
 }
 
-function updateWhatsappLinks(message, footerLabel) {
+function updateWhatsappLinks(message, footerLabel, floatingLabel) {
   const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
   document.getElementById("ctaWhatsapp").href = url;
   const footerWa = document.getElementById("footerWaLink");
   footerWa.href = url;
   footerWa.textContent = footerLabel;
+  const floatingWa = document.getElementById("floatingWhatsapp");
+  floatingWa.href = url;
+  document.getElementById("floatingWaText").textContent = floatingLabel;
 }
 
 function renderStarsPicker() {
@@ -474,14 +723,116 @@ function renderApprovedReviews(emptyNoteText) {
   });
 }
 
+function getCategoryLabel(cat, t) {
+  if (cat === "sites") return t.filterSites;
+  if (cat === "automacao") return t.filterAuto;
+  if (cat === "formandos") return t.filterLearners;
+  return t.filterAll;
+}
+
+function prefillProjectGoal(proj, lang) {
+  const objetivoEl = document.getElementById("objetivo");
+  const titleText = proj.title[lang] || proj.title.pt;
+  const probText = proj.problem[lang] || proj.problem.pt;
+  objetivoEl.value = `${titleText} — ${probText}`;
+  lastCtaOrigin = `projeto_${proj.id}`;
+  document.getElementById("inscricao").scrollIntoView({ behavior: "smooth" });
+}
+
+function openLightbox(proj, lang) {
+  const t = COPY[lang];
+  const lb = document.getElementById("projectLightbox");
+  document.getElementById("lightboxImg").src = proj.image;
+  document.getElementById("lightboxImg").alt = proj.title[lang] || proj.title.pt;
+  document.getElementById("lightboxCat").textContent = getCategoryLabel(proj.category, t);
+  document.getElementById("lightboxTitle").textContent = proj.title[lang] || proj.title.pt;
+  document.getElementById("lightboxProblem").innerHTML = `<strong>${t.problemLabel}</strong> ${proj.problem[lang] || proj.problem.pt}`;
+  document.getElementById("lightboxSolution").innerHTML = `<strong>${t.solutionLabel}</strong> ${proj.solution[lang] || proj.solution.pt}`;
+
+  const askBtn = document.getElementById("lightboxAskBtn");
+  askBtn.textContent = t.askProjectBtn;
+  askBtn.onclick = () => {
+    lb.classList.add("hidden");
+    prefillProjectGoal(proj, lang);
+  };
+
+  lb.classList.remove("hidden");
+}
+
+function renderProjectsSection(lang) {
+  const t = COPY[lang];
+  const filterBar = document.getElementById("projectFilters");
+  const grid = document.getElementById("projectsGrid");
+
+  const filterDefs = [
+    { key: "all", label: t.filterAll },
+    { key: "sites", label: t.filterSites },
+    { key: "automacao", label: t.filterAuto },
+    { key: "formandos", label: t.filterLearners }
+  ];
+
+  filterBar.innerHTML = "";
+  filterDefs.forEach((f) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `filter-btn ${currentFilter === f.key ? "active" : ""}`;
+    btn.textContent = f.label;
+    btn.addEventListener("click", () => {
+      currentFilter = f.key;
+      renderProjectsSection(currentLang);
+    });
+    filterBar.appendChild(btn);
+  });
+
+  const list = currentFilter === "all"
+    ? ACADEMY_PROJECTS
+    : ACADEMY_PROJECTS.filter((p) => p.category === currentFilter);
+
+  grid.innerHTML = "";
+  list.forEach((proj) => {
+    const title = proj.title[lang] || proj.title.pt;
+    const problem = proj.problem[lang] || proj.problem.pt;
+    const solution = proj.solution[lang] || proj.solution.pt;
+
+    const card = document.createElement("article");
+    card.className = "project-card";
+    card.innerHTML = `
+      <button type="button" class="project-thumb-btn" aria-label="${title}">
+        <img src="${proj.image}" alt="${title}" loading="lazy" />
+      </button>
+      <div class="project-body">
+        <span class="badge-cat">${getCategoryLabel(proj.category, t)}</span>
+        <h3>${title}</h3>
+        <p class="project-line"><strong>${t.problemLabel}</strong> ${problem}</p>
+        <p class="project-line"><strong>${t.solutionLabel}</strong> ${solution}</p>
+        <div class="project-actions">
+          <button type="button" class="btn btn-secondary btn-sm ask-proj-btn">${t.askProjectBtn}</button>
+        </div>
+      </div>
+    `;
+
+    card.querySelector(".project-thumb-btn").addEventListener("click", () => openLightbox(proj, currentLang));
+    card.querySelector(".ask-proj-btn").addEventListener("click", () => prefillProjectGoal(proj, currentLang));
+    grid.appendChild(card);
+  });
+}
+
 function applyLanguage(lang) {
   currentLang = COPY[lang] ? lang : "pt";
   const t = COPY[currentLang];
   document.documentElement.lang = currentLang === "cv" ? "kea" : currentLang;
+  document.title = t.heroTitle;
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === currentLang);
   });
+
+  document.getElementById("brandSub").textContent = t.brandSub;
+  document.getElementById("navTracks").textContent = t.navTracks;
+  document.getElementById("navProjects").textContent = t.navProjects;
+  document.getElementById("navEnroll").textContent = t.navEnroll;
+  document.getElementById("navReviews").textContent = t.navReviews;
+  document.getElementById("navFaq").textContent = t.navFaq;
 
   document.getElementById("heroPill").textContent = t.heroPill;
   document.getElementById("heroTitle").textContent = t.heroTitle;
@@ -491,7 +842,7 @@ function applyLanguage(lang) {
   document.getElementById("ctaSession").textContent = t.ctaSession;
   document.getElementById("ctaSession").href = CONFIG.sessionBookingUrl;
   document.getElementById("ctaWhatsapp").textContent = t.ctaWhatsapp;
-  updateWhatsappLinks(t.waMessage, t.footerWaLabel);
+  updateWhatsappLinks(t.waMessage, t.footerWaLabel, t.floatingWaText);
 
   document.getElementById("quickCardTitle").textContent = t.quickCardTitle;
   const qList = document.getElementById("quickCardList");
@@ -514,6 +865,24 @@ function applyLanguage(lang) {
     tGrid.appendChild(card);
   });
 
+  document.getElementById("fitYesTitle").textContent = t.fitYesTitle;
+  const fitYes = document.getElementById("fitYesList");
+  fitYes.innerHTML = "";
+  t.fitYesList.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    fitYes.appendChild(li);
+  });
+
+  document.getElementById("fitNoTitle").textContent = t.fitNoTitle;
+  const fitNo = document.getElementById("fitNoList");
+  fitNo.innerHTML = "";
+  t.fitNoList.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    fitNo.appendChild(li);
+  });
+
   document.getElementById("formatsTitle").textContent = t.formatsTitle;
   document.getElementById("formatsSub").textContent = t.formatsSub;
   const fGrid = document.getElementById("formatsGrid");
@@ -524,6 +893,19 @@ function applyLanguage(lang) {
     card.innerHTML = `<h3>${fm.title}</h3><p>${fm.text}</p>`;
     fGrid.appendChild(card);
   });
+
+  document.getElementById("projectsTitle").textContent = t.projectsTitle;
+  document.getElementById("projectsSub").textContent = t.projectsSub;
+  document.getElementById("video1Title").textContent = t.video1Title;
+  document.getElementById("video1Desc").textContent = t.video1Desc;
+  document.getElementById("video2Title").textContent = t.video2Title;
+  document.getElementById("video2Desc").textContent = t.video2Desc;
+  renderProjectsSection(currentLang);
+
+  document.getElementById("ytTitle").textContent = t.ytTitle;
+  document.getElementById("ytDesc").textContent = t.ytDesc;
+  document.getElementById("ytCta").textContent = t.ytCta;
+  document.getElementById("ytCta").href = CONFIG.youtubeUrl;
 
   document.getElementById("formTitle").textContent = t.formTitle;
   document.getElementById("formSub").textContent = t.formSub;
@@ -601,6 +983,16 @@ document.getElementById("ctaEnroll").addEventListener("click", () => {
 
 document.getElementById("footerFormLink").addEventListener("click", () => {
   lastCtaOrigin = "footer_cta_inscrever";
+});
+
+document.getElementById("lightboxClose").addEventListener("click", () => {
+  document.getElementById("projectLightbox").classList.add("hidden");
+});
+
+document.getElementById("projectLightbox").addEventListener("click", (e) => {
+  if (e.target.id === "projectLightbox") {
+    e.currentTarget.classList.add("hidden");
+  }
 });
 
 document.getElementById("footerCopyBtn").addEventListener("click", async () => {
